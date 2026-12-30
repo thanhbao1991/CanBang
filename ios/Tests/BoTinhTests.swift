@@ -1,0 +1,122 @@
+import XCTest
+@testable import CanBang
+
+final class BoTinhTests: XCTestCase {
+    private let rad = Double.pi / 180
+
+    /// Máy nằm, phía `huong` (độ, 0 = phải, 90 = đầu máy) thấp xuống `lech` độ.
+    private func nam(_ lech: Double, _ huong: Double) -> TrongLuc {
+        let s = sin(lech * rad)
+        return TrongLuc(x: s * cos(huong * rad), y: s * sin(huong * rad), z: -cos(lech * rad))
+    }
+
+    /// Máy dựng, xoay `do_` độ theo chiều kim đồng hồ khi nhìn vào màn hình.
+    private func dung(_ do_: Double) -> TrongLuc { TrongLuc(x: sin(do_ * rad), y: -cos(do_ * rad), z: 0) }
+
+    private func chay(_ g: TrongLuc, giay: Double = 1, _ b: inout BoTinh, tu: Double = 0) {
+        for i in 0...Int(giay * 60) { b.nhan(g, luc: tu + Double(i) / 60) }
+    }
+
+    func testNamBaoDungPhiaThap() {
+        let ds: [(Double, Phia)] = [(0, .phai), (45, .phaiXa), (90, .xa), (135, .traiXa), (180, .trai), (-135, .traiGan), (-90, .gan), (-45, .phaiGan)]
+        for (h, p) in ds {
+            var b = BoTinh(); chay(nam(5, h), &b)
+            XCTAssertTrue(b.ketQua.nam)
+            XCTAssertEqual(b.ketQua.phia, p)
+            XCTAssertEqual(b.ketQua.doLech, 5, accuracy: 0.01)
+            XCTAssertFalse(b.ketQua.phang)
+        }
+    }
+
+    func testBiLanVePhiaThap() {
+        var b = BoTinh(); chay(nam(5, 180), &b)
+        XCTAssertLessThan(b.ketQua.biX, -0.3)
+        b = BoTinh(); chay(nam(5, 90), &b)   // đầu máy thấp → bi lên phía trên màn hình
+        XCTAssertLessThan(b.ketQua.biY, -0.3)
+    }
+
+    func testPhangPhaiGiuMotLucVaKhongNhapNhay() {
+        var b = BoTinh()
+        chay(nam(0.3, 0), giay: 0.1, &b); XCTAssertFalse(b.ketQua.phang)
+        chay(nam(0.3, 0), giay: 0.5, &b, tu: 0.1); XCTAssertTrue(b.ketQua.phang)
+        chay(nam(0.7, 0), &b, tu: 1); XCTAssertTrue(b.ketQua.phang)
+        chay(nam(0.9, 0), &b, tu: 3); XCTAssertFalse(b.ketQua.phang)
+        chay(nam(0.7, 0), &b, tu: 5); XCTAssertFalse(b.ketQua.phang)
+    }
+
+    func testDungXoayChuTheoMayVaBaoDungBen() {
+        for goc in [0.0, 90, 180, 270] {
+            var b = BoTinh(); chay(dung(goc + 6), &b)
+            XCTAssertFalse(b.ketQua.nam)
+            XCTAssertEqual(b.ketQua.phia, .phai, "xoay \(goc)")
+            XCTAssertEqual(b.ketQua.doLech, 6, accuracy: 0.01)
+            // Máy xoay thuận chiều kim đồng hồ thì chữ phải xoay ngược lại đúng chừng đó.
+            XCTAssertEqual(BoTinh.gon(b.ketQua.goc + goc), 0, accuracy: 0.01)
+            b = BoTinh(); chay(dung(goc - 6), &b)
+            XCTAssertEqual(b.ketQua.phia, .trai)
+            b = BoTinh(); chay(dung(goc), &b)
+            XCTAssertTrue(b.ketQua.phang)
+        }
+    }
+
+    func testMayNguaRaSauKhiDungKhongLamSai() {
+        let ng = 20 * rad
+        var b = BoTinh(); chay(TrongLuc(x: 0, y: -cos(ng), z: -sin(ng)), &b)
+        XCTAssertFalse(b.ketQua.nam)
+        XCTAssertTrue(b.ketQua.phang)
+    }
+
+    func testTruDoKenhCuaMay() {
+        var b = BoTinh(); b.kenhY = sin(1.2 * rad)
+        chay(nam(1.2, 90), &b)
+        XCTAssertTrue(b.ketQua.phang)
+    }
+
+    func testCauNoi() {
+        var b = BoTinh(); chay(nam(1.4, 180), &b)
+        XCTAssertEqual(b.ketQua.cauChinh, "Bên trái đang thấp")
+        XCTAssertEqual(b.ketQua.viecCanLam, "Kê lên một chút")
+        XCTAssertEqual(b.ketQua.chuDoLech, "Lệch 1,4°")
+        b = BoTinh(); chay(dung(16), &b)
+        XCTAssertEqual(b.ketQua.cauChinh, "Bên phải đang thấp")
+        XCTAssertEqual(b.ketQua.viecCanLam, "Nâng lên nhiều")
+        XCTAssertEqual(b.ketQua.chuDoLech, "Lệch 16°")
+    }
+}
+
+final class HieuChuanTests: XCTestCase {
+    /// Bàn dốc `ban`, máy kênh `kenh`; đo hai lần xoay nửa vòng phải ra đúng `kenh`.
+    private func do2Lan(ban: (Double, Double), kenh: (Double, Double), xoay: Double = 180) -> HieuChuan {
+        var h = HieuChuan(), t = 0.0
+        func g(_ dau: Double) -> TrongLuc {
+            let x = dau * ban.0 + kenh.0, y = dau * ban.1 + kenh.1
+            return TrongLuc(x: x, y: y, z: -(1 - x * x - y * y).squareRoot())
+        }
+        for _ in 0..<90 { h.nhan(g(1), huong: 20, luc: t); t += 1 / 60 }
+        XCTAssertEqual(h.buoc, .xoay)
+        for i in 0..<60 { h.nhan(g(1), huong: 20 + xoay * Double(i) / 60, luc: t); t += 1 / 60 }
+        for _ in 0..<90 { h.nhan(g(-1), huong: 20 + xoay, luc: t); t += 1 / 60 }
+        return h
+    }
+
+    func testTachDuocDoKenhKhoiDoDocBan() {
+        let h = do2Lan(ban: (0.03, -0.02), kenh: (0.004, 0.021))
+        XCTAssertEqual(h.buoc, .xong)
+        XCTAssertEqual(h.kenhX, 0.004, accuracy: 0.0005)
+        XCTAssertEqual(h.kenhY, 0.021, accuracy: 0.0005)
+    }
+
+    func testChuaXoayDuNuaVongThiChuaXong() {
+        XCTAssertEqual(do2Lan(ban: (0.03, 0), kenh: (0, 0.02), xoay: 120).buoc, .xoay)
+    }
+
+    func testKenhQuaLonThiBaoHong() {
+        XCTAssertEqual(do2Lan(ban: (0, 0), kenh: (0, 0.12)).buoc, .hong)
+    }
+
+    func testCamTrenTayRungThiKhongDo() {
+        var h = HieuChuan()
+        for i in 0..<300 { h.nhan(TrongLuc(x: i % 20 < 10 ? 0 : 0.02, y: 0, z: -0.9998), huong: 0, luc: Double(i) / 60) }
+        XCTAssertEqual(h.buoc, .lanMot)
+    }
+}

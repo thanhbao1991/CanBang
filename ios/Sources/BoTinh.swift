@@ -1,0 +1,129 @@
+import Foundation
+
+/// Hướng trọng lực theo trục máy: x sang phải, y về phía đầu máy, z ra khỏi màn hình.
+/// Máy nằm ngửa trên bàn phẳng = (0, 0, -1). Trọng lực ngả về phía nào thì phía đó THẤP.
+struct TrongLuc: Equatable {
+    var x: Double, y: Double, z: Double
+}
+
+/// Phía đang thấp, ngược chiều kim đồng hồ từ bên phải, mỗi nấc 45° (nhìn thẳng vào màn hình).
+enum Phia: Int {
+    case phai, phaiXa, xa, traiXa, trai, traiGan, gan, phaiGan
+
+    var ten: String {
+        switch self {
+        case .phai: return "Bên phải"
+        case .trai: return "Bên trái"
+        case .xa: return "Phía xa"
+        case .gan: return "Phía gần bạn"
+        case .phaiXa: return "Góc phải phía xa"
+        case .traiXa: return "Góc trái phía xa"
+        case .phaiGan: return "Góc phải gần bạn"
+        case .traiGan: return "Góc trái gần bạn"
+        }
+    }
+}
+
+struct KetQua: Equatable {
+    /// true: máy nằm (cân mặt bàn). false: máy dựng trên cạnh (cân kệ, tranh).
+    var nam = true
+    /// Góc quay nội dung (bội số của 90, cộng dồn) để chữ luôn đứng thẳng khi máy dựng.
+    var goc = 0.0
+    /// Lệch bao nhiêu độ, luôn ≥ 0.
+    var doLech = 0.0
+    var phia = Phia.phai
+    var phang = false
+    /// Chỗ viên bi: -1…1, x sang phải, y xuống dưới, tính trong khung chữ đã quay.
+    var biX = 0.0
+    var biY = 0.0
+}
+
+/// Đổi hướng trọng lực thành câu trả lời cho người dùng. Không dính cảm biến nên test được.
+struct BoTinh {
+    /// Dưới mức này là phẳng; đã phẳng rồi thì phải quá mức `thoi` mới báo lệch lại, cho khỏi nhấp nháy.
+    static let phang = 0.5, thoi = 0.8
+    /// Phải giữ phẳng chừng này giây mới báo, cầm máy lia qua không tính.
+    static let giu = 0.3
+    /// Lệch từ mức này trở lên thì bi chạm mép.
+    static let chamMep = 20.0
+
+    /// Độ kênh sẵn của máy khi nằm (cụm camera sau lưng), lấy từ bước chỉnh chuẩn.
+    var kenhX = 0.0, kenhY = 0.0
+    private(set) var ketQua = KetQua()
+    private var daCo = false
+    private var phangTu: TimeInterval?
+
+    /// Lệch ít vẫn thấy bi dời rõ, lệch nhiều thì bi không văng khỏi khung.
+    static func quangBi(_ doLech: Double) -> Double { min(1, pow(max(0, doLech) / chamMep, 0.6)) }
+
+    /// Đưa góc về khoảng -180…180.
+    static func gon(_ do_: Double) -> Double {
+        let d = do_.truncatingRemainder(dividingBy: 360)
+        return d > 180 ? d - 360 : (d < -180 ? d + 360 : d)
+    }
+
+    mutating func nhan(_ g: TrongLuc, luc: TimeInterval) {
+        var k = ketQua
+        let namTruoc = k.nam
+        let z = abs(g.z)
+        if !daCo { k.nam = z > 0.72 } else if z > 0.82 { k.nam = true } else if z < 0.64 { k.nam = false }
+        let vuaDoiThe = !daCo || k.nam != namTruoc
+        daCo = true
+
+        if k.nam {
+            let x = g.x - kenhX, y = g.y - kenhY
+            let dai = hypot(x, y)
+            k.goc = (k.goc / 360).rounded() * 360
+            k.doLech = asin(min(1, dai)) * 180 / .pi
+            let huong = atan2(y, x)
+            let p = Self.quangBi(k.doLech)
+            k.biX = p * cos(huong)
+            k.biY = -p * sin(huong)
+            // Đang ở ranh giới hai phía thì giữ phía cũ, chữ không nhảy qua nhảy lại.
+            let doHuong = huong * 180 / .pi
+            if vuaDoiThe || abs(Self.gon(doHuong - Double(k.phia.rawValue) * 45)) > 30 {
+                k.phia = Phia(rawValue: (Int((doHuong / 45).rounded()) + 8) % 8) ?? .phai
+            }
+        } else {
+            let dung = atan2(-g.x, -g.y) * 180 / .pi
+            let lech = Self.gon(dung - k.goc)
+            if abs(lech) > (vuaDoiThe ? 45 : 55) { k.goc += (lech / 90).rounded() * 90 }
+            let nghieng = -Self.gon(dung - k.goc)   // dương: bên phải thấp
+            k.doLech = abs(nghieng)
+            k.biX = (nghieng < 0 ? -1 : 1) * Self.quangBi(k.doLech)
+            k.biY = 0
+            k.phia = nghieng < 0 ? .trai : .phai
+        }
+
+        if vuaDoiThe { k.phang = false; phangTu = nil }
+        if k.phang {
+            if k.doLech > Self.thoi { k.phang = false; phangTu = nil }
+        } else if k.doLech <= Self.phang {
+            let tu = phangTu ?? luc
+            phangTu = tu
+            if luc - tu >= Self.giu { k.phang = true }
+        } else {
+            phangTu = nil
+        }
+        ketQua = k
+    }
+}
+
+extension KetQua {
+    var cauChinh: String {
+        if phang { return nam ? "Phẳng rồi" : "Thẳng rồi" }
+        return "\(phia.ten) đang thấp"
+    }
+
+    var viecCanLam: String {
+        if phang { return "" }
+        let viec = nam ? "Kê lên" : "Nâng lên"
+        if doLech < 2 { return viec + " một chút" }
+        return doLech > 10 ? viec + " nhiều" : viec
+    }
+
+    var chuDoLech: String {
+        let so = doLech < 9.95 ? String(format: "%.1f", doLech).replacingOccurrences(of: ".", with: ",") : String(Int(doLech.rounded()))
+        return "Lệch \(so)°"
+    }
+}
