@@ -1,7 +1,7 @@
 name: CanBang
 options:
   bundleIdPrefix: com.denncoffee
-  developmentLanguage: vi
+  developmentLanguage: en
   deploymentTarget:
     iOS: "16.0"
 settings:
@@ -19,7 +19,8 @@ targets:
         CFBundleDisplayName: Easy Level
         CFBundleShortVersionString: "1.0.0"
         CFBundleVersion: "1"
-        CFBundleDevelopmentRegion: vi
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, vi]
         LSRequiresIPhoneOS: true
         UILaunchScreen:
           UIColorName: Nen
@@ -28,7 +29,7 @@ targets:
           - UIInterfaceOrientationPortrait
         ITSAppUsesNonExemptEncryption: false
         LSApplicationCategoryType: public.app-category.utilities
-        NSMotionUsageDescription: Dùng cảm biến nghiêng để biết phía nào đang thấp.
+        NSMotionUsageDescription: The tilt sensor tells which edge of the phone to lift.
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.denncoffee.canbang

@@ -4,6 +4,9 @@ import XCTest
 final class BoTinhTests: XCTestCase {
     private let rad = Double.pi / 180
 
+    override func setUp() { Ngon.ep = true }
+    override func tearDown() { Ngon.ep = nil }
+
     /// Máy nằm, phía `huong` (độ, 0 = phải, 90 = đầu máy) thấp xuống `lech` độ.
     private func nam(_ lech: Double, _ huong: Double) -> TrongLuc {
         let s = sin(lech * rad)
@@ -85,6 +88,19 @@ final class BoTinhTests: XCTestCase {
         XCTAssertEqual(b.ketQua.chuTaiCanh, "Nâng góc này")
         b = BoTinh(); chay(nam(0, 0), &b)
         XCTAssertEqual(b.ketQua.cauDoc, "Phẳng rồi")
+    }
+
+    func testCauNoiTiengAnh() {
+        Ngon.ep = false
+        var b = BoTinh(); chay(nam(1.4, 180), &b)
+        XCTAssertEqual(b.ketQua.cauDoc, "Lift the left edge a bit")
+        XCTAssertEqual(b.ketQua.chuTaiCanh, "Lift this edge a\u{00A0}bit")
+        XCTAssertEqual(b.ketQua.chuDoLech, "Off by 1.4°")
+        b = BoTinh(); chay(nam(5, -45), &b)
+        XCTAssertEqual(b.ketQua.cauDoc, "Lift the bottom right corner")
+        XCTAssertEqual(b.ketQua.chuTaiCanh, "Lift this corner")
+        b = BoTinh(); chay(dung(0), &b)
+        XCTAssertEqual(b.ketQua.cauDoc, "It's straight")
     }
 }
 

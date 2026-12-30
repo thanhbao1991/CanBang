@@ -13,14 +13,14 @@ enum Phia: Int {
     /// Tên cạnh/góc của chính chiếc điện thoại (cho VoiceOver; trên màn hình thì cạnh đó tự sáng lên).
     var ten: String {
         switch self {
-        case .phai: return "cạnh phải"
-        case .trai: return "cạnh trái"
-        case .xa: return "cạnh trên"
-        case .gan: return "cạnh dưới"
-        case .phaiXa: return "góc trên bên phải"
-        case .traiXa: return "góc trên bên trái"
-        case .phaiGan: return "góc dưới bên phải"
-        case .traiGan: return "góc dưới bên trái"
+        case .phai: return T("cạnh phải", "right edge")
+        case .trai: return T("cạnh trái", "left edge")
+        case .xa: return T("cạnh trên", "top edge")
+        case .gan: return T("cạnh dưới", "bottom edge")
+        case .phaiXa: return T("góc trên bên phải", "top right corner")
+        case .traiXa: return T("góc trên bên trái", "top left corner")
+        case .phaiGan: return T("góc dưới bên phải", "bottom right corner")
+        case .traiGan: return T("góc dưới bên trái", "bottom left corner")
         }
     }
 
@@ -113,18 +113,24 @@ struct BoTinh {
 }
 
 extension KetQua {
-    private var viec: String { doLech < 2 ? "Nâng nhẹ" : "Nâng" }
+    private var nhe: Bool { doLech < 2 }
 
     /// Chữ nằm ngay trên cạnh cần nâng.
-    var chuTaiCanh: String { viec + (phia.laGoc ? " góc này" : " cạnh này") }
+    var chuTaiCanh: String {
+        T((nhe ? "Nâng nhẹ " : "Nâng ") + (phia.laGoc ? "góc này" : "cạnh này"),
+          (phia.laGoc ? "Lift this corner" : "Lift this edge") + (nhe ? " a\u{00A0}bit" : ""))
+    }
 
     /// Câu đủ nghĩa khi không nhìn màn hình.
-    var cauDoc: String { phang ? cauPhang : "\(viec) \(phia.ten)" }
+    var cauDoc: String {
+        if phang { return cauPhang }
+        return T((nhe ? "Nâng nhẹ " : "Nâng ") + phia.ten, "Lift the \(phia.ten)" + (nhe ? " a bit" : ""))
+    }
 
-    var cauPhang: String { nam ? "Phẳng rồi" : "Thẳng rồi" }
+    var cauPhang: String { nam ? T("Phẳng rồi", "It's level") : T("Thẳng rồi", "It's straight") }
 
     var chuDoLech: String {
-        let so = doLech < 9.95 ? String(format: "%.1f", doLech).replacingOccurrences(of: ".", with: ",") : String(Int(doLech.rounded()))
-        return "Lệch \(so)°"
+        let so = doLech < 9.95 ? String(format: "%.1f", doLech).replacingOccurrences(of: ".", with: T(",", ".")) : String(Int(doLech.rounded()))
+        return T("Lệch \(so)°", "Off by \(so)°")
     }
 }

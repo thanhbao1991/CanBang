@@ -9,12 +9,13 @@ struct LoiMoiChinh: View {
         VStack(spacing: 14) {
             Spacer()
             Image(systemName: "iphone").font(.system(size: 84, weight: .light)).foregroundColor(Mau.cam)
-            Text("Chỉnh một lần cho chuẩn").font(.system(size: 30, weight: .bold, design: .rounded))
-            Text("Cụm camera sau lưng làm máy nằm hơi kênh. Đặt máy lên bàn rồi bấm Bắt đầu.")
+            Text(T("Chỉnh một lần cho chuẩn", "Calibrate once")).font(.system(size: 30, weight: .bold, design: .rounded))
+            Text(T("Cụm camera sau lưng làm máy nằm hơi kênh. Đặt máy lên bàn rồi bấm Bắt đầu.",
+                   "The camera bump tilts the phone a little. Lay it on a table, then tap Start."))
                 .font(.title3).foregroundColor(Mau.chuNhat)
             Spacer()
-            NutChinh(chu: "Bắt đầu", bam: chinh)
-            Button("Để sau", action: deSau).font(.body.weight(.semibold)).frame(minWidth: 120, minHeight: 44)
+            NutChinh(chu: T("Bắt đầu", "Start"), bam: chinh)
+            Button(T("Để sau", "Later"), action: deSau).font(.body.weight(.semibold)).frame(minWidth: 120, minHeight: 44)
         }
         .multilineTextAlignment(.center)
         .foregroundColor(Mau.chu)
@@ -34,8 +35,8 @@ struct ManChinhChuan: View {
             hinh.frame(width: 190, height: 190)
             Text(chu).font(.system(size: 30, weight: .bold, design: .rounded)).fixedSize(horizontal: false, vertical: true)
             Spacer()
-            if h.buoc == .hong { NutChinh(chu: "Làm lại", bam: lamLai) }
-            if h.buoc != .xong { Button("Thôi", action: thoi).font(.body.weight(.semibold)).frame(minWidth: 120, minHeight: 44) }
+            if h.buoc == .hong { NutChinh(chu: T("Làm lại", "Try again"), bam: lamLai) }
+            if h.buoc != .xong { Button(T("Thôi", "Cancel"), action: thoi).font(.body.weight(.semibold)).frame(minWidth: 120, minHeight: 44) }
         }
         .multilineTextAlignment(.center)
         .foregroundColor(Mau.chu)
@@ -47,10 +48,11 @@ struct ManChinhChuan: View {
 
     private var chu: String {
         switch h.buoc {
-        case .lanMot: return "Đặt máy nằm yên trên bàn"
-        case .xoay: return h.daXoay >= 170 ? "Để yên một chút" : "Xoay máy nửa vòng, giữ đúng chỗ cũ"
-        case .xong: return "Chỉnh xong"
-        case .hong: return "Chưa được, máy bị xê dịch"
+        case .lanMot: return T("Đặt máy nằm yên trên bàn", "Leave the phone still on the table")
+        case .xoay: return h.daXoay >= 170 ? T("Để yên một chút", "Hold still")
+            : T("Xoay máy nửa vòng, giữ đúng chỗ cũ", "Turn the phone half a turn, same spot")
+        case .xong: return T("Chỉnh xong", "Calibrated")
+        case .hong: return T("Chưa được, máy bị xê dịch", "Not yet, the phone moved")
         }
     }
 

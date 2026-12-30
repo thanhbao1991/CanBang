@@ -7,7 +7,7 @@ struct ManChinh: View {
         ZStack {
             (camBien.ketQua.phang && camBien.hieuChuan == nil ? Mau.xanh : Mau.nen).ignoresSafeArea()
             if camBien.khongCoCamBien {
-                Text("Máy này không có cảm biến nghiêng").font(.title3).foregroundColor(Mau.chu).padding(32)
+                Text(T("Máy này không có cảm biến nghiêng", "This phone has no tilt sensor")).font(.title3).foregroundColor(Mau.chu).padding(32)
             } else if let h = camBien.hieuChuan {
                 ManChinhChuan(h: h, lamLai: camBien.chinhChuan, thoi: camBien.thoiChinh)
             } else if camBien.ketQua.nam && !camBien.daChinh {
@@ -67,11 +67,12 @@ private struct ManCan: View {
             .offset(y: k.nam ? -190 : -110)
             VStack(spacing: 4) {
                 Text(k.phang ? " " : k.chuDoLech).font(.title3.weight(.semibold).monospacedDigit())
-                Text(k.nam ? "Dựng máy lên để cân kệ, tranh" : "Đặt máy nằm để cân mặt bàn")
+                Text(k.nam ? T("Dựng máy lên để cân kệ, tranh", "Stand the phone up for shelves, pictures")
+                           : T("Đặt máy nằm để cân mặt bàn", "Lay the phone flat for tables"))
                     .font(.subheadline)
                     .foregroundColor(k.phang ? Color.white : Mau.chuNhat)
                 if k.nam {
-                    Button("Chỉnh chuẩn", action: chinh)
+                    Button(T("Chỉnh chuẩn", "Calibrate"), action: chinh)
                         .font(.subheadline.weight(.semibold))
                         .frame(minWidth: 120, minHeight: 44)
                 }
