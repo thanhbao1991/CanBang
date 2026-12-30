@@ -20,37 +20,53 @@ struct ManChinh: View {
     }
 }
 
-/// Màn cân: một câu nói phía nào thấp, viên bi lăn về phía đó, phẳng thì cả màn xanh.
+/// Màn cân: cạnh nào của điện thoại sáng lên thì nâng đúng cạnh đó; phẳng thì cả màn xanh.
 private struct ManCan: View {
     let k: KetQua
     let chinh: () -> Void
 
     var body: some View {
         GeometryReader { g in
-            // Máy dựng ngang thì chữ xoay theo: đổi chỗ rộng/cao rồi quay cả khối.
-            let ngang = Int((k.goc / 90).rounded()) % 2 != 0
-            let rong = ngang ? g.size.height : g.size.width
-            let cao = ngang ? g.size.width : g.size.height
-            noiDung(rong: rong, cao: cao)
-                .frame(width: rong, height: cao)
+            let le = g.safeAreaInsets
+            let w = g.size.width + le.leading + le.trailing
+            let h = g.size.height + le.top + le.bottom
+            // Máy dựng ngang thì chữ xoay theo: đổi chỗ rộng/cao rồi quay cả khối, lề an toàn quay theo.
+            let nac = ((Int((k.goc / 90).rounded()) % 4) + 4) % 4
+            let ngang = nac % 2 != 0
+            let bonLe = [le.top, le.trailing, le.bottom, le.leading]
+            let leQuay = (0..<4).map { bonLe[($0 + nac) % 4] }
+            noiDung(rong: ngang ? h : w, cao: ngang ? w : h, le: leQuay)
+                .frame(width: ngang ? h : w, height: ngang ? w : h)
                 .rotationEffect(.degrees(k.goc))
-                .position(x: g.size.width / 2, y: g.size.height / 2)
+                .position(x: w / 2 - le.leading, y: h / 2 - le.top)
                 .animation(.easeInOut(duration: 0.3), value: k.goc)
         }
         .foregroundColor(k.phang ? Color.white : Mau.chu)
+        .statusBarHidden(true)
     }
 
-    private func noiDung(rong: CGFloat, cao: CGFloat) -> some View {
-        VStack(spacing: 0) {
-            LoiNoi(k: k).frame(height: min(190, cao * 0.42), alignment: .bottom)
-            Spacer(minLength: 12)
-            if k.nam {
-                Dia(k: k, co: min(rong - 56, cao * 0.48))
-            } else {
-                Mang(k: k, rong: min(rong - 56, 520))
+    /// `le`: lề an toàn trên, phải, dưới, trái theo chiều chữ.
+    private func noiDung(rong: CGFloat, cao: CGFloat, le: [CGFloat]) -> some View {
+        let leNgang = max(le[1], le[3])
+        let khung = rong - 2 * (leNgang + CanhNang.day + 8)
+        return ZStack {
+            if !k.phang {
+                CanhNang(k: k, rong: rong, cao: cao, le: le)
+                    .id(k.phia)
+                    .transition(.opacity)
             }
-            Spacer(minLength: 12)
+            Group {
+                if k.nam { Dia(k: k, co: min(khung, 230)) } else { Mang(k: k, rong: min(khung, 420)) }
+            }
+            VStack(spacing: 6) {
+                if k.phang {
+                    Image(systemName: "checkmark.circle.fill").font(.system(size: 46, weight: .bold))
+                    Text(k.cauPhang).font(.system(size: 42, weight: .bold, design: .rounded))
+                }
+            }
+            .offset(y: k.nam ? -190 : -110)
             VStack(spacing: 4) {
+                Text(k.phang ? " " : k.chuDoLech).font(.title3.weight(.semibold).monospacedDigit())
                 Text(k.nam ? "Dựng máy lên để cân kệ, tranh" : "Đặt máy nằm để cân mặt bàn")
                     .font(.subheadline)
                     .foregroundColor(k.phang ? Color.white : Mau.chuNhat)
@@ -60,31 +76,81 @@ private struct ManCan: View {
                         .frame(minWidth: 120, minHeight: 44)
                 }
             }
-            .padding(.bottom, 8)
+            .offset(y: k.nam ? 180 : 90)
         }
+        .animation(.easeOut(duration: 0.2), value: k.phia)
     }
 }
 
-private struct LoiNoi: View {
+/// Cạnh (hoặc góc) của điện thoại cần nâng: sáng cam ngay sát mép, lệch càng nhiều vệt càng dày.
+private struct CanhNang: View {
+    static let day: CGFloat = 76
+
     let k: KetQua
+    let rong: CGFloat
+    let cao: CGFloat
+    let le: [CGFloat]
+    @State private var nhip = false
 
     var body: some View {
-        VStack(spacing: 6) {
-            if k.phang { Image(systemName: "checkmark.circle.fill").font(.system(size: 52, weight: .bold)) }
-            Text(k.cauChinh)
-                .font(.system(size: k.phang ? 44 : 34, weight: .bold, design: .rounded))
-                .multilineTextAlignment(.center)
-                .lineLimit(2)
-                .minimumScaleFactor(0.7)
-            if !k.phang {
-                Text(k.viecCanLam).font(.system(size: 26, weight: .semibold, design: .rounded))
-                    .foregroundColor(Mau.cam)
-                Text(k.chuDoLech).font(.body.monospacedDigit()).foregroundColor(Mau.chuNhat)
+        // Hướng ra mép: x -1 trái, 1 phải; y -1 trên, 1 dưới.
+        let goc = Double(k.phia.rawValue) * .pi / 4
+        let dx = CGFloat(cos(goc).rounded()), dy = CGFloat(-sin(goc).rounded())
+        let vet = 10 + 24 * CGFloat(BoTinh.quangBi(k.doLech))
+        ZStack {
+            if dx != 0 {
+                Rectangle().fill(Mau.cam)
+                    .frame(width: vet, height: dy == 0 ? cao : cao * 0.45)
+                    .position(x: dx > 0 ? rong - vet / 2 : vet / 2, y: dy == 0 ? cao / 2 : (dy > 0 ? cao * 0.775 : cao * 0.225))
             }
+            if dy != 0 {
+                Rectangle().fill(Mau.cam)
+                    .frame(width: dx == 0 ? rong : rong * 0.6, height: vet)
+                    .position(x: dx == 0 ? rong / 2 : (dx > 0 ? rong * 0.7 : rong * 0.3), y: dy > 0 ? cao - vet / 2 : vet / 2)
+            }
+            mang(dx: dx, dy: dy)
         }
-        .padding(.horizontal, 24)
-        .accessibilityElement(children: .combine)
+        .frame(width: rong, height: cao)
+        .onAppear { withAnimation(.easeInOut(duration: 0.7).repeatForever(autoreverses: true)) { nhip = true } }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(k.cauDoc)
         .accessibilityIdentifier("loi")
+    }
+
+    /// Mảng cam có chữ, mọc từ mép vào; khẽ phồng lên để mắt nhìn thấy ngay.
+    private func mang(dx: CGFloat, dy: CGFloat) -> some View {
+        let leX = dx > 0 ? le[1] : le[3], leY = dy > 0 ? le[2] : le[0]
+        let w: CGFloat, h: CGFloat
+        if k.phia.laGoc { w = leX + 156; h = leY + 118 }
+        else if dy == 0 { w = leX + Self.day; h = k.nam ? 210 : 190 }
+        else { w = min(rong - 60, 300); h = leY + Self.day }
+        let x = dx > 0 ? rong - w / 2 : (dx < 0 ? w / 2 : rong / 2)
+        let y = dy > 0 ? cao - h / 2 : (dy < 0 ? h / 2 : cao / 2)
+        return RoundedRectangle(cornerRadius: 30).fill(Mau.cam)
+            // Kéo dài ra ngoài mép để phía ngoài không thấy góc bo.
+            .padding(.leading, dx < 0 ? -40 : 0).padding(.trailing, dx > 0 ? -40 : 0)
+            .padding(.top, dy < 0 ? -40 : 0).padding(.bottom, dy > 0 ? -40 : 0)
+            .scaleEffect(nhip ? 1.06 : 1, anchor: UnitPoint(x: (dx + 1) / 2, y: (dy + 1) / 2))
+            .overlay(
+                chu(doc: dy == 0)
+                    .padding(.leading, dx < 0 ? leX : 0).padding(.trailing, dx > 0 ? leX : 0)
+                    .padding(.top, dy < 0 ? leY : 0).padding(.bottom, dy > 0 ? leY : 0)
+            )
+            .frame(width: w, height: h)
+            .position(x: x, y: y)
+    }
+
+    private func chu(doc: Bool) -> some View {
+        VStack(spacing: 6) {
+            // Máy nằm thì mũi tên lên dễ hiểu nhầm là "đẩy ra xa" → chỉ vẽ khi máy dựng.
+            if !k.nam { Image(systemName: "arrow.up").font(.system(size: 34, weight: .heavy)) }
+            Text(doc ? k.chuTaiCanh.replacingOccurrences(of: " ", with: "\n") : k.chuTaiCanh)
+                .font(.system(size: 22, weight: .bold, design: .rounded))
+                .multilineTextAlignment(.center)
+                .minimumScaleFactor(0.7)
+        }
+        .foregroundColor(.white)
+        .padding(6)
     }
 }
 
@@ -112,13 +178,6 @@ private struct Dia: View {
         let vong = bi + 2 * duong * BoTinh.quangBi(BoTinh.phang) + 8
         ZStack {
             Circle().fill(k.phang ? Color.white.opacity(0.18) : .white)
-            if !k.phang {
-                // Mép đĩa tô đậm ở phía thấp: chỗ cần kê.
-                Circle().trim(from: 0, to: 0.16)
-                    .stroke(Mau.cam, style: StrokeStyle(lineWidth: 10, lineCap: .round))
-                    .rotationEffect(.degrees(atan2(k.biY, k.biX) * 180 / .pi - 0.08 * 360))
-                    .padding(5)
-            }
             Circle().stroke(k.phang ? Color.white : Mau.chu.opacity(0.35), lineWidth: 3).frame(width: vong, height: vong)
             Bi(k: k, co: bi).offset(x: k.biX * duong, y: k.biY * duong)
         }
@@ -127,40 +186,25 @@ private struct Dia: View {
     }
 }
 
-/// Máy dựng: bi trong máng ngang. Mũi tên chỉ đầu cần nâng.
+/// Máy dựng: bi trong máng ngang, nằm gọn giữa hai vạch = thẳng.
 private struct Mang: View {
     let k: KetQua
     let rong: CGFloat
 
     var body: some View {
-        let cao: CGFloat = 84, bi: CGFloat = 64
+        let cao: CGFloat = 72, bi: CGFloat = 54
         let duong = (rong - bi) / 2 - 10
         let vong = bi + 2 * duong * BoTinh.quangBi(BoTinh.phang) + 8
-        VStack(spacing: 14) {
-            ZStack {
-                Capsule().fill(k.phang ? Color.white.opacity(0.18) : .white)
-                HStack(spacing: vong) { vach; vach }
-                Bi(k: k, co: bi).offset(x: k.biX * duong)
-            }
-            .frame(width: rong, height: cao)
-            HStack {
-                muiTen(.trai)
-                Spacer()
-                muiTen(.phai)
-            }
-            .frame(width: rong - 32)
+        ZStack {
+            Capsule().fill(k.phang ? Color.white.opacity(0.18) : .white)
+            HStack(spacing: vong) { vach; vach }
+            Bi(k: k, co: bi).offset(x: k.biX * duong)
         }
+        .frame(width: rong, height: cao)
         .accessibilityHidden(true)
     }
 
     private var vach: some View {
         Rectangle().fill(k.phang ? Color.white : Mau.chu.opacity(0.35)).frame(width: 3)
-    }
-
-    private func muiTen(_ p: Phia) -> some View {
-        Image(systemName: "arrow.up")
-            .font(.system(size: 40, weight: .heavy))
-            .foregroundColor(Mau.cam)
-            .opacity(!k.phang && k.phia == p ? 1 : 0)
     }
 }

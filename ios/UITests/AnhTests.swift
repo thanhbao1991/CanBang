@@ -14,12 +14,14 @@ final class AnhTests: XCTestCase {
     }
 
     func testCacTuThe() {
-        mo("1-nam-trai-thap", "-0.06,0.005,-0.998", "Bên trái đang thấp")
-        mo("2-nam-goc", "0.012,0.014,-0.9998", "Góc phải phía xa đang thấp")
+        mo("1-nam-trai-thap", "-0.06,0.005,-0.998", "Nâng cạnh trái")
+        mo("1b-nam-xa-thap", "0.004,0.09,-0.996", "Nâng cạnh trên")
+        mo("1c-nam-gan-thap", "0.004,-0.03,-0.9995", "Nâng nhẹ cạnh dưới")
+        mo("2-nam-goc", "0.012,0.014,-0.9998", "Nâng nhẹ góc trên bên phải")
         mo("3-nam-phang", "0.002,0.001,-1", "Phẳng rồi")
-        mo("4-dung-phai-thap", "0.08,-0.996,-0.02", "Bên phải đang thấp")
+        mo("4-dung-phai-thap", "0.08,-0.996,-0.02", "Nâng cạnh phải")
         mo("5-dung-thang", "0.002,-1,-0.01", "Thẳng rồi")
-        mo("6-ngang-phai-thap", "0.995,0.1,0", "Bên phải đang thấp")
+        mo("6-ngang-phai-thap", "0.995,0.1,0", "Nâng cạnh phải")
         mo("7-ngang-thang", "1,0.003,0", "Thẳng rồi")
         mo("8-moi-chinh", "0,0.02,-0.9998", "Chỉnh một lần cho chuẩn", chinh: false)
     }

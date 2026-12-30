@@ -1,6 +1,6 @@
 # Cân Bằng
 
-App iPhone xem mặt bàn, kệ, tranh có phẳng không: nói thẳng phía nào đang thấp, cần kê lên bao nhiêu; phẳng thì cả màn xanh và máy rung.
+App iPhone xem mặt bàn, kệ, tranh có phẳng không: cạnh nào của điện thoại sáng cam thì nâng cạnh đó; phẳng thì cả màn xanh và máy rung.
 Tự nhận máy đang nằm hay dựng. Không mạng, không tài khoản, không thu thập dữ liệu. Chỉ phát hành TestFlight.
 
 - `ios/Sources/BoTinh.swift`: đổi hướng trọng lực thành câu trả lời (không dính cảm biến, có test).

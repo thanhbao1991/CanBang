@@ -10,18 +10,21 @@ struct TrongLuc: Equatable {
 enum Phia: Int {
     case phai, phaiXa, xa, traiXa, trai, traiGan, gan, phaiGan
 
+    /// Tên cạnh/góc của chính chiếc điện thoại (cho VoiceOver; trên màn hình thì cạnh đó tự sáng lên).
     var ten: String {
         switch self {
-        case .phai: return "Bên phải"
-        case .trai: return "Bên trái"
-        case .xa: return "Phía xa"
-        case .gan: return "Phía gần bạn"
-        case .phaiXa: return "Góc phải phía xa"
-        case .traiXa: return "Góc trái phía xa"
-        case .phaiGan: return "Góc phải gần bạn"
-        case .traiGan: return "Góc trái gần bạn"
+        case .phai: return "cạnh phải"
+        case .trai: return "cạnh trái"
+        case .xa: return "cạnh trên"
+        case .gan: return "cạnh dưới"
+        case .phaiXa: return "góc trên bên phải"
+        case .traiXa: return "góc trên bên trái"
+        case .phaiGan: return "góc dưới bên phải"
+        case .traiGan: return "góc dưới bên trái"
         }
     }
+
+    var laGoc: Bool { rawValue % 2 == 1 }
 }
 
 struct KetQua: Equatable {
@@ -110,17 +113,15 @@ struct BoTinh {
 }
 
 extension KetQua {
-    var cauChinh: String {
-        if phang { return nam ? "Phẳng rồi" : "Thẳng rồi" }
-        return "\(phia.ten) đang thấp"
-    }
+    private var viec: String { doLech < 2 ? "Nâng nhẹ" : "Nâng" }
 
-    var viecCanLam: String {
-        if phang { return "" }
-        let viec = nam ? "Kê lên" : "Nâng lên"
-        if doLech < 2 { return viec + " một chút" }
-        return doLech > 10 ? viec + " nhiều" : viec
-    }
+    /// Chữ nằm ngay trên cạnh cần nâng.
+    var chuTaiCanh: String { viec + (phia.laGoc ? " góc này" : " cạnh này") }
+
+    /// Câu đủ nghĩa khi không nhìn màn hình.
+    var cauDoc: String { phang ? cauPhang : "\(viec) \(phia.ten)" }
+
+    var cauPhang: String { nam ? "Phẳng rồi" : "Thẳng rồi" }
 
     var chuDoLech: String {
         let so = doLech < 9.95 ? String(format: "%.1f", doLech).replacingOccurrences(of: ".", with: ",") : String(Int(doLech.rounded()))

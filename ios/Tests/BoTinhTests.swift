@@ -74,13 +74,17 @@ final class BoTinhTests: XCTestCase {
 
     func testCauNoi() {
         var b = BoTinh(); chay(nam(1.4, 180), &b)
-        XCTAssertEqual(b.ketQua.cauChinh, "Bên trái đang thấp")
-        XCTAssertEqual(b.ketQua.viecCanLam, "Kê lên một chút")
+        XCTAssertEqual(b.ketQua.cauDoc, "Nâng nhẹ cạnh trái")
+        XCTAssertEqual(b.ketQua.chuTaiCanh, "Nâng nhẹ cạnh này")
         XCTAssertEqual(b.ketQua.chuDoLech, "Lệch 1,4°")
         b = BoTinh(); chay(dung(16), &b)
-        XCTAssertEqual(b.ketQua.cauChinh, "Bên phải đang thấp")
-        XCTAssertEqual(b.ketQua.viecCanLam, "Nâng lên nhiều")
+        XCTAssertEqual(b.ketQua.cauDoc, "Nâng cạnh phải")
         XCTAssertEqual(b.ketQua.chuDoLech, "Lệch 16°")
+        b = BoTinh(); chay(nam(5, 45), &b)
+        XCTAssertEqual(b.ketQua.cauDoc, "Nâng góc trên bên phải")
+        XCTAssertEqual(b.ketQua.chuTaiCanh, "Nâng góc này")
+        b = BoTinh(); chay(nam(0, 0), &b)
+        XCTAssertEqual(b.ketQua.cauDoc, "Phẳng rồi")
     }
 }
 
