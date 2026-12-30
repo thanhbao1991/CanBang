@@ -1,4 +1,4 @@
-# Cân Bằng
+# Easy Level (Cân Bằng)
 
 App iPhone xem mặt bàn, kệ, tranh có phẳng không: cạnh nào của điện thoại sáng cam thì nâng cạnh đó; phẳng thì cả màn xanh và máy rung.
 Tự nhận máy đang nằm hay dựng. Không mạng, không tài khoản, không thu thập dữ liệu. Chỉ phát hành TestFlight.
