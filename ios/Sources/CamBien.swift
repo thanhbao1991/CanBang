@@ -83,7 +83,8 @@ final class CamBien: ObservableObject {
     }
 
     #if targetEnvironment(simulator)
-    /// Máy ảo không có cảm biến: bài thử đưa hướng trọng lực vào bằng `-gia "x,y,z"`.
+    /// Máy ảo không có cảm biến: bài thử đưa hướng trọng lực vào bằng `-gia "g,x,y,z"`
+    /// (chữ g đứng đầu vì tham số bắt đầu bằng dấu trừ bị iOS hiểu là tên tham số khác).
     private func giaLap() -> Bool {
         let so = (UserDefaults.standard.string(forKey: "gia") ?? "").split(separator: ",").compactMap { Double($0) }
         guard so.count == 3 else { return false }

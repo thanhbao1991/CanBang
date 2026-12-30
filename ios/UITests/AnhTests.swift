@@ -5,7 +5,7 @@ final class AnhTests: XCTestCase {
     private func mo(_ tieng: String, _ gia: String, chinh: Bool) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(\(tieng))", "-AppleLocale", tieng == "vi" ? "vi_VN" : "en_US",
-                               "-gia", gia, "-daChinh", chinh ? "YES" : "NO"]
+                               "-gia", "g," + gia, "-daChinh", chinh ? "YES" : "NO"]
         app.launch()
         return app
     }
