@@ -1,0 +1,16 @@
+{
+  "en": {
+    "appStore": "en-US",
+    "ten": "Easy Level: Lift This Edge",
+    "phu": "See which side to raise",
+    "tuKhoa": "bubble,spirit,tilt,angle,shelf,picture,frame,table,straight,incline,carpenter,diy,tool,flat,degree",
+    "moTa": "A bubble and a number don't tell you which side to move. Easy Level does: the edge of your iPhone that needs to go up lights up orange. Raise that side until the whole screen turns green.\n\n• Lay the phone flat for tables, fridges and washing machines.\n• Stand it up on its edge for shelves and picture frames. The app switches by itself.\n• The big number counts down to 0°. Below 1° it counts in tenths.\n• The screen turns green only at 0.1° or less, and the phone vibrates.\n• Calibrate once to cancel the tilt caused by the camera bump. You don't need a perfectly flat table to do it.\n\nFree. No ads, no account, no internet needed. In English and Vietnamese.\n\nAccuracy depends on your iPhone's sensor and on a clean, even case. For building or safety work, use a professional level."
+  },
+  "vi": {
+    "appStore": "vi",
+    "ten": "Easy Level: Lift This Edge",
+    "phu": "Cạnh nào sáng, nâng cạnh đó",
+    "tuKhoa": "cân bằng,thước thủy,li vô,nivo,đo góc,độ nghiêng,kệ,tranh,mặt bàn,thẳng,phẳng,treo tranh,kê bàn",
+    "moTa": "Nhìn bọt nước với con số thì khó biết phải nâng bên nào. Easy Level chỉ thẳng: cạnh nào của iPhone cần nâng thì cạnh đó sáng cam. Nâng bên đó lên tới khi cả màn hình xanh là phẳng.\n\n• Đặt máy nằm để cân mặt bàn, tủ lạnh, máy giặt.\n• Dựng máy lên để cân kệ, tranh. App tự nhận ra, không phải chọn.\n• Con số to đếm dần về 0°. Dưới 1° thì đếm từng 0,1°.\n• Chỉ khi lệch không quá 0,1° màn hình mới xanh, kèm rung.\n• Chỉnh chuẩn một lần để bù phần kênh do cụm camera sau lưng. Không cần tìm mặt bàn thật phẳng.\n\nMiễn phí. Không quảng cáo, không tài khoản, không cần mạng. Có tiếng Việt và tiếng Anh.\n\nĐộ chính xác tuỳ cảm biến của iPhone và ốp lưng có phẳng, sạch hay không. Việc xây dựng hoặc cần an toàn thì hãy dùng thước chuyên dụng."
+  }
+}
