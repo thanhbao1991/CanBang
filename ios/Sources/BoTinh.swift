@@ -133,8 +133,10 @@ extension KetQua {
 
     var cauPhang: String { nam ? T("Phẳng rồi", "It's level") : T("Thẳng rồi", "It's straight") }
 
-    var chuDoLech: String {
-        let so = doLech < 9.95 ? String(format: "%.1f", doLech).replacingOccurrences(of: ".", with: T(",", ".")) : String(Int(doLech.rounded()))
-        return T("Lệch \(so)°", "Off by \(so)°")
+    /// Con số to: đếm từng độ, dưới 1° đếm từng 0,1°. Chỉ khi báo phẳng mới là 0°, để số và màu không nói ngược nhau.
+    var chuSo: String {
+        if phang { return "0°" }
+        if doLech >= 0.95 { return "\(Int(doLech.rounded()))°" }
+        return String(format: "%.1f°", max(0.1, doLech)).replacingOccurrences(of: ".", with: T(",", "."))
     }
 }

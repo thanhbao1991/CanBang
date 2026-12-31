@@ -55,29 +55,31 @@ private struct ManCan: View {
                     .id(k.phia)
                     .transition(.opacity)
             }
-            Group {
+            // Phần trên và dưới cao bằng nhau nên bi luôn ở đúng giữa màn hình.
+            VStack(spacing: 8) {
+                Text(k.chuSo)
+                    .font(.system(size: 76, weight: .bold, design: .rounded).monospacedDigit())
+                    .padding(.leading, 28)   // bù dấu ° để chữ số nằm giữa
+                    .frame(height: 104, alignment: .bottom)
                 if k.nam { Dia(k: k, co: min(khung, 230)) } else { Mang(k: k, rong: min(khung, 420)) }
-            }
-            VStack(spacing: 6) {
-                if k.phang {
-                    Image(systemName: "checkmark.circle.fill").font(.system(size: 46, weight: .bold))
-                    Text(k.cauPhang).font(.system(size: 42, weight: .bold, design: .rounded))
+                VStack(spacing: 4) {
+                    if k.phang {
+                        Text(k.cauPhang).font(.system(size: 34, weight: .bold, design: .rounded))
+                    } else {
+                        Text(k.nam ? T("Dựng máy lên để cân kệ, tranh", "Stand the phone up for shelves, pictures")
+                                   : T("Đặt máy nằm để cân mặt bàn", "Lay the phone flat for tables"))
+                            .font(.subheadline)
+                            .foregroundColor(Mau.chuNhat)
+                            .padding(.top, k.nam ? 0 : 60)   // máy dựng: né xuống dưới mảng cam hai bên
+                    }
+                    if k.nam {
+                        Button(T("Chỉnh chuẩn", "Calibrate"), action: chinh)
+                            .font(.subheadline.weight(.semibold))
+                            .frame(minWidth: 120, minHeight: 44)
+                    }
                 }
+                .frame(height: 104, alignment: .top)
             }
-            .offset(y: k.nam ? -190 : -110)
-            VStack(spacing: 4) {
-                Text(k.phang ? " " : k.chuDoLech).font(.title3.weight(.semibold).monospacedDigit())
-                Text(k.nam ? T("Dựng máy lên để cân kệ, tranh", "Stand the phone up for shelves, pictures")
-                           : T("Đặt máy nằm để cân mặt bàn", "Lay the phone flat for tables"))
-                    .font(.subheadline)
-                    .foregroundColor(k.phang ? Color.white : Mau.chuNhat)
-                if k.nam {
-                    Button(T("Chỉnh chuẩn", "Calibrate"), action: chinh)
-                        .font(.subheadline.weight(.semibold))
-                        .frame(minWidth: 120, minHeight: 44)
-                }
-            }
-            .offset(y: k.nam ? 180 : 90)
         }
         .animation(.easeOut(duration: 0.2), value: k.phia)
     }

@@ -16,24 +16,26 @@ final class AnhTests: XCTestCase {
     }
 
     private func cacTuThe(_ tieng: String) {
-        let ds: [(ten: String, gia: String, vi: String, en: String)] = [
-            ("1-nam-trai", "-0.06,0.005,-0.998", "Nâng cạnh trái", "Lift the left edge"),
-            ("2-nam-tren", "0.004,0.09,-0.996", "Nâng cạnh trên", "Lift the top edge"),
-            ("3-nam-duoi", "0.004,-0.03,-0.9995", "Nâng nhẹ cạnh dưới", "Lift the bottom edge a bit"),
-            ("4-nam-goc", "0.012,0.014,-0.9998", "Nâng nhẹ góc trên bên phải", "Lift the top right corner a bit"),
-            ("5-nam-phang", "0.001,0.0005,-1", "Phẳng rồi", "It's level"),
-            ("6-dung-phai", "0.08,-0.996,-0.02", "Nâng cạnh phải", "Lift the right edge"),
-            ("5b-nam-gan-phang", "-0.0035,0,-1", "Nâng nhẹ cạnh trái", "Lift the left edge a bit"),
-            ("7-dung-thang", "0.001,-1,-0.01", "Thẳng rồi", "It's straight"),
-            ("7b-dung-gan-thang", "0.0085,-1,-0.01", "Nâng nhẹ cạnh phải", "Lift the right edge a bit"),
-            ("8-ngang-phai", "0.995,0.1,0", "Nâng cạnh phải", "Lift the right edge"),
-            ("9-ngang-thang", "1,0.001,0", "Thẳng rồi", "It's straight"),
+        let ds: [(ten: String, gia: String, so: String, vi: String, en: String)] = [
+            ("1-nam-trai", "-0.06,0.005,-0.998", "3°", "Nâng cạnh trái", "Lift the left edge"),
+            ("2-nam-tren", "0.004,0.09,-0.996", "5°", "Nâng cạnh trên", "Lift the top edge"),
+            ("3-nam-duoi", "0.004,-0.03,-0.9995", "2°", "Nâng nhẹ cạnh dưới", "Lift the bottom edge a bit"),
+            ("4-nam-goc", "0.012,0.014,-0.9998", "1°", "Nâng nhẹ góc trên bên phải", "Lift the top right corner a bit"),
+            ("5-nam-phang", "0.001,0.0005,-1", "0°", "Phẳng rồi", "It's level"),
+            ("6-dung-phai", "0.08,-0.996,-0.02", "5°", "Nâng cạnh phải", "Lift the right edge"),
+            ("5b-nam-gan-phang", "-0.0035,0,-1", "0,2°", "Nâng nhẹ cạnh trái", "Lift the left edge a bit"),
+            ("7-dung-thang", "0.001,-1,-0.01", "0°", "Thẳng rồi", "It's straight"),
+            ("7b-dung-gan-thang", "0.0085,-1,-0.01", "0,5°", "Nâng nhẹ cạnh phải", "Lift the right edge a bit"),
+            ("8-ngang-phai", "0.995,0.1,0", "6°", "Nâng cạnh phải", "Lift the right edge"),
+            ("9-ngang-thang", "1,0.001,0", "0°", "Thẳng rồi", "It's straight"),
         ]
         for d in ds {
             let app = mo(tieng, d.gia, chinh: true)
             let chu = tieng == "vi" ? d.vi : d.en
             let o = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", chu)).firstMatch
             XCTAssertTrue(o.waitForExistence(timeout: 20), "\(tieng) \(d.ten): không thấy “\(chu)”")
+            let so = tieng == "vi" ? d.so : d.so.replacingOccurrences(of: ",", with: ".")
+            XCTAssertTrue(app.staticTexts[so].exists, "\(tieng) \(d.ten): không thấy số “\(so)”")
             chup("\(tieng)-\(d.ten)")
             app.terminate()
         }

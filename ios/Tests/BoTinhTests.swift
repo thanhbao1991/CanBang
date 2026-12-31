@@ -107,10 +107,8 @@ final class BoTinhTests: XCTestCase {
         var b = BoTinh(); chay(nam(1.4, 180), &b)
         XCTAssertEqual(b.ketQua.cauDoc, "Nâng nhẹ cạnh trái")
         XCTAssertEqual(b.ketQua.chuTaiCanh, "Nâng nhẹ cạnh này")
-        XCTAssertEqual(b.ketQua.chuDoLech, "Lệch 1,4°")
         b = BoTinh(); chay(dung(16), &b)
         XCTAssertEqual(b.ketQua.cauDoc, "Nâng cạnh phải")
-        XCTAssertEqual(b.ketQua.chuDoLech, "Lệch 16°")
         b = BoTinh(); chay(nam(5, 45), &b)
         XCTAssertEqual(b.ketQua.cauDoc, "Nâng góc trên bên phải")
         XCTAssertEqual(b.ketQua.chuTaiCanh, "Nâng góc này")
@@ -118,12 +116,26 @@ final class BoTinhTests: XCTestCase {
         XCTAssertEqual(b.ketQua.cauDoc, "Phẳng rồi")
     }
 
+    /// Chủ quán 31/12: số phải đếm từng độ về đúng 0° như app Đo.
+    func testConSoDemTungDoVeKhong() {
+        let ds: [(Double, String)] = [(16.2, "16°"), (3.4, "3°"), (1.6, "2°"), (0.97, "1°"), (0.9, "0,9°"), (0.49, "0,5°"), (0.2, "0,2°"), (0.05, "0°"), (0, "0°")]
+        for (lech, so) in ds {
+            var b = BoTinh(); chay(dung(lech), &b); XCTAssertEqual(b.ketQua.chuSo, so)
+            b = BoTinh(); chay(nam(lech, 90), &b); XCTAssertEqual(b.ketQua.chuSo, so)
+        }
+        // Chưa báo phẳng thì chưa được hiện 0°.
+        var b = BoTinh(); b.nhan(dung(0), luc: 0)
+        XCTAssertFalse(b.ketQua.phang)
+        XCTAssertEqual(b.ketQua.chuSo, "0,1°")
+        Ngon.ep = false
+        b = BoTinh(); chay(dung(0.49), &b); XCTAssertEqual(b.ketQua.chuSo, "0.5°")
+    }
+
     func testCauNoiTiengAnh() {
         Ngon.ep = false
         var b = BoTinh(); chay(nam(1.4, 180), &b)
         XCTAssertEqual(b.ketQua.cauDoc, "Lift the left edge a bit")
         XCTAssertEqual(b.ketQua.chuTaiCanh, "Lift this edge a\u{00A0}bit")
-        XCTAssertEqual(b.ketQua.chuDoLech, "Off by 1.4°")
         b = BoTinh(); chay(nam(5, -45), &b)
         XCTAssertEqual(b.ketQua.cauDoc, "Lift the bottom right corner")
         XCTAssertEqual(b.ketQua.chuTaiCanh, "Lift this corner")
