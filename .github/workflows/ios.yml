@@ -57,16 +57,17 @@ jobs:
       fail-fast: false
       matrix:
         may: [to, nho]
+        nhom: [1, 2]   # chia tiếng ra hai nửa chạy cùng lúc cho nhanh
     steps:
       - uses: actions/checkout@v7
       - name: Chọn Xcode 26 + XcodeGen
         run: bash ../tools/ci_chuan_bi.sh
       - name: Đi một vòng
-        run: bash ../tools/cham.sh ${{ matrix.may }}
+        run: bash ../tools/cham.sh ${{ matrix.may }} ${{ matrix.nhom }}
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: cham-${{ matrix.may }}
+          name: cham-${{ matrix.may }}-${{ matrix.nhom }}
           path: /tmp/cham
 
   phat_hanh:

@@ -11,18 +11,7 @@ enum Phia: Int {
     case phai, phaiXa, xa, traiXa, trai, traiGan, gan, phaiGan
 
     /// Tên cạnh/góc của chính chiếc điện thoại (cho VoiceOver; trên màn hình thì cạnh đó tự sáng lên).
-    var ten: String {
-        switch self {
-        case .phai: return T("cạnh phải", "right edge")
-        case .trai: return T("cạnh trái", "left edge")
-        case .xa: return T("cạnh trên", "top edge")
-        case .gan: return T("cạnh dưới", "bottom edge")
-        case .phaiXa: return T("góc trên bên phải", "top right corner")
-        case .traiXa: return T("góc trên bên trái", "top left corner")
-        case .phaiGan: return T("góc dưới bên phải", "bottom right corner")
-        case .traiGan: return T("góc dưới bên trái", "bottom left corner")
-        }
-    }
+    var ten: String { Ngon.chu.phia[rawValue] }
 
     var laGoc: Bool { rawValue % 2 == 1 }
 }
@@ -119,24 +108,24 @@ struct BoTinh {
 extension KetQua {
     private var nhe: Bool { doLech < 2 }
 
-    /// Chữ nằm ngay trên cạnh cần nâng.
-    var chuTaiCanh: String {
-        T((nhe ? "Nâng nhẹ " : "Nâng ") + (phia.laGoc ? "góc này" : "cạnh này"),
-          (phia.laGoc ? "Lift this corner" : "Lift this edge") + (nhe ? " a\u{00A0}bit" : ""))
+    /// Chữ nằm ngay trên cạnh cần nâng; `dung`: mảng đứng hẹp nên mỗi từ một dòng.
+    func chuTaiCanh(dung: Bool = false) -> String {
+        let c = Ngon.chu
+        let s = phia.laGoc ? (nhe ? c.gocNayNhe : c.gocNay) : (nhe ? c.canhNayNhe : c.canhNay)
+        return dung ? s.replacingOccurrences(of: "|", with: "\n").replacingOccurrences(of: " ", with: "\n") : s.replacingOccurrences(of: "|", with: "")
     }
 
     /// Câu đủ nghĩa khi không nhìn màn hình.
     var cauDoc: String {
-        if phang { return cauPhang }
-        return T((nhe ? "Nâng nhẹ " : "Nâng ") + phia.ten, "Lift the \(phia.ten)" + (nhe ? " a bit" : ""))
+        phang ? cauPhang : (nhe ? Ngon.chu.nangNhe : Ngon.chu.nang).replacingOccurrences(of: "%@", with: phia.ten)
     }
 
-    var cauPhang: String { nam ? T("Phẳng rồi", "It's level") : T("Thẳng rồi", "It's straight") }
+    var cauPhang: String { nam ? Ngon.chu.phang : Ngon.chu.thang }
 
     /// Con số to: đếm từng độ, dưới 1° đếm từng 0,1°. Chỉ khi báo phẳng mới là 0°, để số và màu không nói ngược nhau.
     var chuSo: String {
         if phang { return "0°" }
         if doLech >= 0.95 { return "\(Int(doLech.rounded()))°" }
-        return String(format: "%.1f°", max(0.1, doLech)).replacingOccurrences(of: ".", with: T(",", "."))
+        return String(format: "%.1f°", max(0.1, doLech)).replacingOccurrences(of: ".", with: Ngon.chu.phay ? "," : ".")
     }
 }

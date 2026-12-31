@@ -4,7 +4,7 @@ import XCTest
 final class BoTinhTests: XCTestCase {
     private let rad = Double.pi / 180
 
-    override func setUp() { Ngon.ep = true }
+    override func setUp() { Ngon.ep = .vi }
     override func tearDown() { Ngon.ep = nil }
 
     /// Máy nằm, phía `huong` (độ, 0 = phải, 90 = đầu máy) thấp xuống `lech` độ.
@@ -106,12 +106,12 @@ final class BoTinhTests: XCTestCase {
     func testCauNoi() {
         var b = BoTinh(); chay(nam(1.4, 180), &b)
         XCTAssertEqual(b.ketQua.cauDoc, "Nâng nhẹ cạnh trái")
-        XCTAssertEqual(b.ketQua.chuTaiCanh, "Nâng nhẹ cạnh này")
+        XCTAssertEqual(b.ketQua.chuTaiCanh(), "Nâng nhẹ cạnh này")
         b = BoTinh(); chay(dung(16), &b)
         XCTAssertEqual(b.ketQua.cauDoc, "Nâng cạnh phải")
         b = BoTinh(); chay(nam(5, 45), &b)
         XCTAssertEqual(b.ketQua.cauDoc, "Nâng góc trên bên phải")
-        XCTAssertEqual(b.ketQua.chuTaiCanh, "Nâng góc này")
+        XCTAssertEqual(b.ketQua.chuTaiCanh(), "Nâng góc này")
         b = BoTinh(); chay(nam(0, 0), &b)
         XCTAssertEqual(b.ketQua.cauDoc, "Phẳng rồi")
     }
@@ -127,18 +127,18 @@ final class BoTinhTests: XCTestCase {
         var b = BoTinh(); b.nhan(dung(0), luc: 0)
         XCTAssertFalse(b.ketQua.phang)
         XCTAssertEqual(b.ketQua.chuSo, "0,1°")
-        Ngon.ep = false
+        Ngon.ep = .en
         b = BoTinh(); chay(dung(0.49), &b); XCTAssertEqual(b.ketQua.chuSo, "0.5°")
     }
 
     func testCauNoiTiengAnh() {
-        Ngon.ep = false
+        Ngon.ep = .en
         var b = BoTinh(); chay(nam(1.4, 180), &b)
         XCTAssertEqual(b.ketQua.cauDoc, "Lift the left edge a bit")
-        XCTAssertEqual(b.ketQua.chuTaiCanh, "Lift this edge a\u{00A0}bit")
+        XCTAssertEqual(b.ketQua.chuTaiCanh(), "Lift this edge a\u{00A0}bit")
         b = BoTinh(); chay(nam(5, -45), &b)
         XCTAssertEqual(b.ketQua.cauDoc, "Lift the bottom right corner")
-        XCTAssertEqual(b.ketQua.chuTaiCanh, "Lift this corner")
+        XCTAssertEqual(b.ketQua.chuTaiCanh(), "Lift this corner")
         b = BoTinh(); chay(dung(0), &b)
         XCTAssertEqual(b.ketQua.cauDoc, "It's straight")
     }
@@ -178,5 +178,42 @@ final class HieuChuanTests: XCTestCase {
         var h = HieuChuan()
         for i in 0..<300 { h.nhan(TrongLuc(x: i % 20 < 10 ? 0 : 0.02, y: 0, z: -0.9998), huong: 0, luc: Double(i) / 60) }
         XCTAssertEqual(h.buoc, .lanMot)
+    }
+}
+
+final class ChuTests: XCTestCase {
+    override func tearDown() { Ngon.ep = nil }
+
+    func testMoiTiengDuVaCoThuMucRieng() {
+        XCTAssertEqual(Set(Chu.ds.map(\.ma)).count, 12)
+        for c in Chu.ds {
+            XCTAssertTrue(Bundle.main.localizations.contains(c.ma), "\(c.ma): thiếu thư mục .lproj hoặc chưa khai trong Info.plist")
+            XCTAssertEqual(Set(c.phia).count, 8, c.ma)
+            for cau in [c.nang, c.nangNhe] { XCTAssertEqual(cau.components(separatedBy: "%@").count, 2, "\(c.ma): \(cau)") }
+            XCTAssertNotEqual(c.nang, c.nangNhe, c.ma)
+        }
+    }
+
+    /// Mảng đứng rộng 76 điểm: dòng dài quá thì chữ bị ép nhỏ hoặc cắt.
+    func testChuMangDungVuaBeNgang() {
+        for c in Chu.ds {
+            Ngon.ep = c
+            for lech in [0.02, 0.09] {
+                var b = BoTinh(); b.nhan(TrongLuc(x: lech, y: 0, z: -1), luc: 0)
+                let dong = b.ketQua.chuTaiCanh(dung: true).components(separatedBy: "\n")
+                XCTAssertLessThanOrEqual(dong.count, 4, "\(c.ma): \(dong)")
+                for d in dong { XCTAssertLessThanOrEqual(d.unicodeScalars.reduce(0) { $0 + ($1.value > 0x2E80 ? 2 : 1) }, 8, "\(c.ma): \(d)") }
+                XCTAssertFalse(b.ketQua.chuTaiCanh().contains("|"))
+            }
+        }
+    }
+
+    func testTiengKhacDocDungCau() {
+        var b = BoTinh(); b.nhan(TrongLuc(x: -0.02, y: 0, z: -1), luc: 0)
+        let mau: [(Chu, String, String)] = [(.de, "Linke Kante etwas anheben", "1°"), (.ja, "左の辺を少し上げてください", "1°"), (.ko, "왼쪽 가장자리를 조금 올리세요", "1°"), (.fr, "Relevez un peu le bord gauche", "1°")]
+        for (c, cau, so) in mau { Ngon.ep = c; XCTAssertEqual(b.ketQua.cauDoc, cau); XCTAssertEqual(b.ketQua.chuSo, so) }
+        b = BoTinh(); b.nhan(TrongLuc(x: 0.0087, y: 0, z: -1), luc: 0)
+        Ngon.ep = .de; XCTAssertEqual(b.ketQua.chuSo, "0,5°")
+        Ngon.ep = .ja; XCTAssertEqual(b.ketQua.chuSo, "0.5°")
     }
 }

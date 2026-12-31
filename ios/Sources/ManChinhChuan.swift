@@ -4,18 +4,19 @@ import SwiftUI
 struct LoiMoiChinh: View {
     let chinh: () -> Void
     let deSau: () -> Void
+    let doiTieng: () -> Void
 
     var body: some View {
         VStack(spacing: 14) {
+            NutNgon(mo: doiTieng).frame(maxWidth: .infinity, alignment: .trailing)
             Spacer()
             Image(systemName: "iphone").font(.system(size: 84, weight: .light)).foregroundColor(Mau.cam)
-            Text(T("Chỉnh một lần cho chuẩn", "Calibrate once")).font(.system(size: 30, weight: .bold, design: .rounded))
-            Text(T("Cụm camera sau lưng làm máy nằm hơi kênh. Đặt máy lên bàn rồi bấm Bắt đầu.",
-                   "The camera bump tilts the phone a little. Lay it on a table, then tap Start."))
+            Text(Ngon.chu.chinhMotLan).font(.system(size: 30, weight: .bold, design: .rounded))
+            Text(Ngon.chu.viSao)
                 .font(.title3).foregroundColor(Mau.chuNhat)
             Spacer()
-            NutChinh(chu: T("Bắt đầu", "Start"), bam: chinh)
-            Button(T("Để sau", "Later"), action: deSau).font(.body.weight(.semibold)).frame(minWidth: 120, minHeight: 44)
+            NutChinh(chu: Ngon.chu.batDau, bam: chinh)
+            Button(Ngon.chu.deSau, action: deSau).font(.body.weight(.semibold)).frame(minWidth: 120, minHeight: 44)
         }
         .multilineTextAlignment(.center)
         .foregroundColor(Mau.chu)
@@ -35,8 +36,8 @@ struct ManChinhChuan: View {
             hinh.frame(width: 190, height: 190)
             Text(chu).font(.system(size: 30, weight: .bold, design: .rounded)).fixedSize(horizontal: false, vertical: true)
             Spacer()
-            if h.buoc == .hong { NutChinh(chu: T("Làm lại", "Try again"), bam: lamLai) }
-            if h.buoc != .xong { Button(T("Thôi", "Cancel"), action: thoi).font(.body.weight(.semibold)).frame(minWidth: 120, minHeight: 44) }
+            if h.buoc == .hong { NutChinh(chu: Ngon.chu.lamLai, bam: lamLai) }
+            if h.buoc != .xong { Button(Ngon.chu.thoi, action: thoi).font(.body.weight(.semibold)).frame(minWidth: 120, minHeight: 44) }
         }
         .multilineTextAlignment(.center)
         .foregroundColor(Mau.chu)
@@ -48,11 +49,10 @@ struct ManChinhChuan: View {
 
     private var chu: String {
         switch h.buoc {
-        case .lanMot: return T("Đặt máy nằm yên trên bàn", "Leave the phone still on the table")
-        case .xoay: return h.daXoay >= 170 ? T("Để yên một chút", "Hold still")
-            : T("Xoay máy nửa vòng, giữ đúng chỗ cũ", "Turn the phone half a turn, same spot")
-        case .xong: return T("Chỉnh xong", "Calibrated")
-        case .hong: return T("Chưa được, máy bị xê dịch", "Not yet, the phone moved")
+        case .lanMot: return Ngon.chu.datYen
+        case .xoay: return h.daXoay >= 170 ? Ngon.chu.giuYen : Ngon.chu.xoay
+        case .xong: return Ngon.chu.xong
+        case .hong: return Ngon.chu.hong
         }
     }
 

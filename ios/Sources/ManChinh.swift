@@ -2,21 +2,25 @@ import SwiftUI
 
 struct ManChinh: View {
     @EnvironmentObject private var camBien: CamBien
+    @AppStorage(Ngon.khoa) private var ngon = ""
+    @State private var chonTieng = false
 
     var body: some View {
         ZStack {
             (camBien.ketQua.phang && camBien.hieuChuan == nil ? Mau.xanh : Mau.nen).ignoresSafeArea()
             if camBien.khongCoCamBien {
-                Text(T("Máy này không có cảm biến nghiêng", "This phone has no tilt sensor")).font(.title3).foregroundColor(Mau.chu).padding(32)
+                Text(Ngon.chu.khongCamBien).font(.title3).foregroundColor(Mau.chu).padding(32)
             } else if let h = camBien.hieuChuan {
                 ManChinhChuan(h: h, lamLai: camBien.chinhChuan, thoi: camBien.thoiChinh)
             } else if camBien.ketQua.nam && !camBien.daChinh {
-                LoiMoiChinh(chinh: camBien.chinhChuan, deSau: camBien.deSau)
+                LoiMoiChinh(chinh: camBien.chinhChuan, deSau: camBien.deSau, doiTieng: { chonTieng = true })
             } else {
-                ManCan(k: camBien.ketQua, chinh: camBien.chinhChuan)
+                ManCan(k: camBien.ketQua, chinh: camBien.chinhChuan, doiTieng: { chonTieng = true })
             }
         }
+        .id(ngon)   // đổi tiếng thì vẽ lại hết
         .animation(.easeOut(duration: 0.25), value: camBien.ketQua.phang)
+        .sheet(isPresented: $chonTieng) { BangNgon(ngon: $ngon) }
     }
 }
 
@@ -24,6 +28,7 @@ struct ManChinh: View {
 private struct ManCan: View {
     let k: KetQua
     let chinh: () -> Void
+    let doiTieng: () -> Void
 
     var body: some View {
         GeometryReader { g in
@@ -60,25 +65,32 @@ private struct ManCan: View {
                 Text(k.chuSo)
                     .font(.system(size: 76, weight: .bold, design: .rounded).monospacedDigit())
                     .padding(.leading, 28)   // bù dấu ° để chữ số nằm giữa
-                    .frame(height: 104, alignment: .bottom)
+                    .frame(height: 140, alignment: .bottom)
                 if k.nam { Dia(k: k, co: min(khung, 230)) } else { Mang(k: k, rong: min(khung, 420)) }
-                VStack(spacing: 4) {
-                    if k.phang {
-                        Text(k.cauPhang).font(.system(size: 34, weight: .bold, design: .rounded))
-                    } else {
-                        Text(k.nam ? T("Dựng máy lên để cân kệ, tranh", "Stand the phone up for shelves, pictures")
-                                   : T("Đặt máy nằm để cân mặt bàn", "Lay the phone flat for tables"))
-                            .font(.subheadline)
-                            .foregroundColor(Mau.chuNhat)
-                            .padding(.top, k.nam ? 0 : 60)   // máy dựng: né xuống dưới mảng cam hai bên
+                VStack(spacing: 0) {
+                    Group {
+                        if k.phang {
+                            Text(k.cauPhang).font(.system(size: 34, weight: .bold, design: .rounded)).lineLimit(1).minimumScaleFactor(0.6)
+                        } else {
+                            Text(k.nam ? Ngon.chu.goiDung : Ngon.chu.goiNam)
+                                .font(.subheadline)
+                                .foregroundColor(Mau.chuNhat)
+                                .padding(.top, k.nam ? 0 : 60)   // máy dựng: né xuống dưới mảng cam hai bên
+                        }
                     }
-                    if k.nam {
-                        Button(T("Chỉnh chuẩn", "Calibrate"), action: chinh)
-                            .font(.subheadline.weight(.semibold))
-                            .frame(minWidth: 120, minHeight: 44)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 44)
+                    .frame(height: k.nam ? 48 : 96, alignment: k.nam ? .center : .top)
+                    HStack(spacing: 4) {
+                        if k.nam {
+                            Button(Ngon.chu.chinh, action: chinh)
+                                .font(.subheadline.weight(.semibold))
+                                .frame(minWidth: 100, minHeight: 44)
+                        }
+                        NutNgon(mo: doiTieng)
                     }
                 }
-                .frame(height: 104, alignment: .top)
+                .frame(height: 140, alignment: .top)
             }
         }
         .animation(.easeOut(duration: 0.2), value: k.phia)
@@ -147,10 +159,10 @@ private struct CanhNang: View {
         VStack(spacing: 6) {
             // Máy nằm thì mũi tên lên dễ hiểu nhầm là "đẩy ra xa" → chỉ vẽ khi máy dựng.
             if !k.nam { Image(systemName: "arrow.up").font(.system(size: 34, weight: .heavy)) }
-            Text(doc ? k.chuTaiCanh.replacingOccurrences(of: " ", with: "\n") : k.chuTaiCanh)
+            Text(k.chuTaiCanh(dung: doc))
                 .font(.system(size: 22, weight: .bold, design: .rounded))
                 .multilineTextAlignment(.center)
-                .minimumScaleFactor(0.7)
+                .minimumScaleFactor(0.6)
         }
         .foregroundColor(.white)
         .padding(6)

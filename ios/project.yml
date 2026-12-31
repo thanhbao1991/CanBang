@@ -17,10 +17,10 @@ targets:
       path: Sources/Info.plist
       properties:
         CFBundleDisplayName: Easy Level
-        CFBundleShortVersionString: "1.0.0"
+        CFBundleShortVersionString: "1.1.0"
         CFBundleVersion: "1"
         CFBundleDevelopmentRegion: en
-        CFBundleLocalizations: [en, vi]
+        CFBundleLocalizations: [en, vi, es, pt-BR, fr, de, it, ru, ja, ko, zh-Hant, id]
         LSRequiresIPhoneOS: true
         UILaunchScreen:
           UIColorName: Nen
@@ -52,6 +52,7 @@ targets:
     platform: iOS
     sources:
       - path: UITests
+      - path: Sources/Chu.swift   # bài thử so chữ trên màn hình với đúng bảng chữ của app
     dependencies:
       - target: CanBang
     settings:
