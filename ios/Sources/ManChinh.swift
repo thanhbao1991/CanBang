@@ -98,7 +98,7 @@ private struct ManCan: View {
 }
 
 /// Cạnh (hoặc góc) của điện thoại cần nâng: sáng cam ngay sát mép, lệch càng nhiều vệt càng dày.
-private struct CanhNang: View {
+struct CanhNang: View {
     static let day: CGFloat = 76
 
     let k: KetQua
@@ -156,16 +156,25 @@ private struct CanhNang: View {
     }
 
     private func chu(doc: Bool) -> some View {
-        VStack(spacing: 6) {
+        let c = k.chuTaiCanh(dung: doc)
+        return VStack(spacing: 6) {
             // Máy nằm thì mũi tên lên dễ hiểu nhầm là "đẩy ra xa" → chỉ vẽ khi máy dựng.
             if !k.nam { Image(systemName: "arrow.up").font(.system(size: 34, weight: .heavy)) }
-            Text(k.chuTaiCanh(dung: doc))
-                .font(.system(size: 22, weight: .bold, design: .rounded))
+            Text(c)
+                .font(.system(size: doc ? Self.coChu(c) : 22, weight: .bold, design: .rounded))
                 .multilineTextAlignment(.center)
                 .minimumScaleFactor(0.6)
         }
         .foregroundColor(.white)
-        .padding(6)
+        .padding(doc ? 4 : 6)
+    }
+
+    /// Cỡ chữ để từ dài nhất vẫn nằm gọn một dòng trong mảng đứng (SwiftUI thà ngắt giữa từ chứ không tự thu nhỏ).
+    static func coChu(_ c: String) -> CGFloat {
+        let goc = UIFont.systemFont(ofSize: 22, weight: .bold)
+        let f = goc.fontDescriptor.withDesign(.rounded).map { UIFont(descriptor: $0, size: 22) } ?? goc
+        let dai = c.components(separatedBy: "\n").map { ($0 as NSString).size(withAttributes: [.font: f]).width }.max() ?? 0
+        return min(22, (22 * (day - 10) / max(1, dai)).rounded(.down))
     }
 }
 

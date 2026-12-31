@@ -97,7 +97,7 @@ struct Chu {
         phia: ["a borda direita", "o canto superior direito", "a borda superior", "o canto superior esquerdo",
                "a borda esquerda", "o canto inferior esquerdo", "a borda inferior", "o canto inferior direito"],
         nang: "Levante %@", nangNhe: "Levante um pouco %@",
-        canhNay: "Levante esta borda", canhNayNhe: "Levante um\u{00A0}pouco esta borda",
+        canhNay: "Levante esta borda", canhNayNhe: "Levante um pouco esta borda",
         gocNay: "Levante este canto", gocNayNhe: "Levante um\u{00A0}pouco este canto",
         phang: "Está nivelado", thang: "Está reto",
         goiDung: "Coloque o celular em pé para prateleiras e quadros", goiNam: "Deite o celular para mesas",

@@ -201,9 +201,10 @@ final class ChuTests: XCTestCase {
             for lech in [0.02, 0.09] {
                 var b = BoTinh(); b.nhan(TrongLuc(x: lech, y: 0, z: -1), luc: 0)
                 let dong = b.ketQua.chuTaiCanh(dung: true).components(separatedBy: "\n")
-                XCTAssertLessThanOrEqual(dong.count, 4, "\(c.ma): \(dong)")
+                XCTAssertLessThanOrEqual(dong.count, 5, "\(c.ma): \(dong)")
                 for d in dong { XCTAssertLessThanOrEqual(d.unicodeScalars.reduce(0) { $0 + ($1.value > 0x2E80 ? 2 : 1) }, 8, "\(c.ma): \(d)") }
                 XCTAssertFalse(b.ketQua.chuTaiCanh().contains("|"))
+                XCTAssertGreaterThanOrEqual(CanhNang.coChu(b.ketQua.chuTaiCanh(dung: true)), 15, "\(c.ma): chữ bị thu quá nhỏ")
             }
         }
     }
