@@ -10,6 +10,6 @@ echo "Máy: $LOAI · $BAN"
 U=$(xcrun simctl create thu "$LOAI" "$BAN"); xcrun simctl boot "$U"; xcrun simctl bootstatus "$U" >/dev/null
 xcrun simctl status_bar "$U" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
 chay() { xcodebuild test -project CanBang.xcodeproj -scheme ChamThu -destination "id=$U" -derivedDataPath build CODE_SIGNING_ALLOWED=NO > /tmp/cham/log.txt 2>&1; }
-# Máy ảo trên runner Intel thỉnh thoảng treo trước khi bài thử kịp chạy → chỉ trường hợp đó mới chạy lại.
-chay || { grep -q 'before establishing connection' /tmp/cham/log.txt && chay; } || { grep -E 'error:|CÁC NÚT|Test Case|Executed' /tmp/cham/log.txt | head -60; tail -30 /tmp/cham/log.txt; exit 1; }
+# Máy ảo trên runner Intel thỉnh thoảng treo trước khi bài thử kịp chạy (chưa có Test Case nào) → chỉ trường hợp đó mới chạy lại.
+chay || { grep -qE 'before establishing connection|Timed out waiting for AX loaded' /tmp/cham/log.txt && ! grep -q 'Test Case' /tmp/cham/log.txt && chay; } || { grep -E 'error:|CÁC NÚT|Test Case|Executed' /tmp/cham/log.txt | head -60; tail -30 /tmp/cham/log.txt; exit 1; }
 grep -E 'Test Case|Executed' /tmp/cham/log.txt
