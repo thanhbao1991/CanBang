@@ -176,7 +176,7 @@ private struct Dia: View {
     var body: some View {
         let bi = co * 0.22
         let duong = (co - bi) / 2 - 6
-        let vong = bi + 2 * duong * BoTinh.quangBi(BoTinh.phang) + 8
+        let vong = bi + 2 * duong * BoTinh.quangBi(BoTinh.phang) + 5
         ZStack {
             Circle().fill(k.phang ? Color.white.opacity(0.18) : .white)
             Circle().stroke(k.phang ? Color.white : Mau.chu.opacity(0.35), lineWidth: 3).frame(width: vong, height: vong)
@@ -195,7 +195,7 @@ private struct Mang: View {
     var body: some View {
         let cao: CGFloat = 72, bi: CGFloat = 54
         let duong = (rong - bi) / 2 - 10
-        let vong = bi + 2 * duong * BoTinh.quangBi(BoTinh.phang) + 8
+        let vong = bi + 2 * duong * BoTinh.quangBi(BoTinh.phang) + 2
         ZStack {
             Capsule().fill(k.phang ? Color.white.opacity(0.18) : .white)
             HStack(spacing: vong) { vach; vach }

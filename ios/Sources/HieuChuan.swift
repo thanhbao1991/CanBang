@@ -5,7 +5,7 @@ import Foundation
 struct HieuChuan: Equatable {
     enum Buoc: Equatable { case lanMot, xoay, xong, hong }
 
-    static let yenTrong = 1.2, rung = 0.004, kenhToiDa = 0.07   // giây; ~0,25°; ~4°
+    static let yenTrong = 1.5, rung = 0.002, kenhToiDa = 0.07   // giây; ~0,1°; ~4°
 
     private(set) var buoc = Buoc.lanMot
     private(set) var kenhX = 0.0

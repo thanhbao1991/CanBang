@@ -21,11 +21,13 @@ final class AnhTests: XCTestCase {
             ("2-nam-tren", "0.004,0.09,-0.996", "Nâng cạnh trên", "Lift the top edge"),
             ("3-nam-duoi", "0.004,-0.03,-0.9995", "Nâng nhẹ cạnh dưới", "Lift the bottom edge a bit"),
             ("4-nam-goc", "0.012,0.014,-0.9998", "Nâng nhẹ góc trên bên phải", "Lift the top right corner a bit"),
-            ("5-nam-phang", "0.002,0.001,-1", "Phẳng rồi", "It's level"),
+            ("5-nam-phang", "0.001,0.0005,-1", "Phẳng rồi", "It's level"),
             ("6-dung-phai", "0.08,-0.996,-0.02", "Nâng cạnh phải", "Lift the right edge"),
-            ("7-dung-thang", "0.002,-1,-0.01", "Thẳng rồi", "It's straight"),
+            ("5b-nam-gan-phang", "-0.0035,0,-1", "Nâng nhẹ cạnh trái", "Lift the left edge a bit"),
+            ("7-dung-thang", "0.001,-1,-0.01", "Thẳng rồi", "It's straight"),
+            ("7b-dung-gan-thang", "0.0085,-1,-0.01", "Nâng nhẹ cạnh phải", "Lift the right edge a bit"),
             ("8-ngang-phai", "0.995,0.1,0", "Nâng cạnh phải", "Lift the right edge"),
-            ("9-ngang-thang", "1,0.003,0", "Thẳng rồi", "It's straight"),
+            ("9-ngang-thang", "1,0.001,0", "Thẳng rồi", "It's straight"),
         ]
         for d in ds {
             let app = mo(tieng, d.gia, chinh: true)

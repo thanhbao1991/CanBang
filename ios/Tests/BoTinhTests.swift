@@ -40,11 +40,39 @@ final class BoTinhTests: XCTestCase {
 
     func testPhangPhaiGiuMotLucVaKhongNhapNhay() {
         var b = BoTinh()
-        chay(nam(0.3, 0), giay: 0.1, &b); XCTAssertFalse(b.ketQua.phang)
-        chay(nam(0.3, 0), giay: 0.5, &b, tu: 0.1); XCTAssertTrue(b.ketQua.phang)
-        chay(nam(0.7, 0), &b, tu: 1); XCTAssertTrue(b.ketQua.phang)
-        chay(nam(0.9, 0), &b, tu: 3); XCTAssertFalse(b.ketQua.phang)
-        chay(nam(0.7, 0), &b, tu: 5); XCTAssertFalse(b.ketQua.phang)
+        chay(nam(0.08, 0), giay: 0.2, &b); XCTAssertFalse(b.ketQua.phang)
+        chay(nam(0.08, 0), giay: 0.6, &b, tu: 0.2); XCTAssertTrue(b.ketQua.phang)
+        chay(nam(0.13, 0), &b, tu: 1); XCTAssertTrue(b.ketQua.phang)
+        chay(nam(0.2, 0), &b, tu: 3); XCTAssertFalse(b.ketQua.phang)
+        chay(nam(0.13, 0), &b, tu: 5); XCTAssertFalse(b.ketQua.phang)
+    }
+
+    /// Chủ quán 31/12: lệch 0,5° mà đã báo "Thẳng rồi", bi còn nằm lệch.
+    func testLechNuaDoChuaPhaiThang() {
+        for lech in [0.49, 0.2] {
+            var b = BoTinh(); chay(dung(lech), &b)
+            XCTAssertFalse(b.ketQua.phang)
+            XCTAssertEqual(b.ketQua.cauDoc, "Nâng nhẹ cạnh phải")
+            XCTAssertGreaterThan(b.ketQua.biX, BoTinh.quangBi(BoTinh.phang))
+            b = BoTinh(); chay(nam(lech, 180), &b)
+            XCTAssertFalse(b.ketQua.phang)
+            XCTAssertLessThan(b.ketQua.biX, -BoTinh.quangBi(BoTinh.phang))
+        }
+    }
+
+    func testBaoPhangThiBiDungTam() {
+        for g in [nam(0.08, 45), dung(0.08)] {
+            var b = BoTinh(); chay(g, &b)
+            XCTAssertTrue(b.ketQua.phang)
+            XCTAssertEqual(b.ketQua.biX, 0)
+            XCTAssertEqual(b.ketQua.biY, 0)
+        }
+    }
+
+    func testTayRunQuanhMucKhongThiGiuBenCu() {
+        var b = BoTinh(); chay(dung(0.3), &b)
+        b.nhan(dung(-0.05), luc: 2); XCTAssertEqual(b.ketQua.phia, .phai)
+        b.nhan(dung(-0.3), luc: 2.1); XCTAssertEqual(b.ketQua.phia, .trai)
     }
 
     func testDungXoayChuTheoMayVaBaoDungBen() {
@@ -112,10 +140,10 @@ final class HieuChuanTests: XCTestCase {
             let x = dau * ban.0 + kenh.0, y = dau * ban.1 + kenh.1
             return TrongLuc(x: x, y: y, z: -(1 - x * x - y * y).squareRoot())
         }
-        for _ in 0..<90 { h.nhan(g(1), huong: 20, luc: t); t += 1 / 60 }
+        for _ in 0..<120 { h.nhan(g(1), huong: 20, luc: t); t += 1 / 60 }
         XCTAssertEqual(h.buoc, .xoay)
         for i in 0..<60 { h.nhan(g(1), huong: 20 + xoay * Double(i) / 60, luc: t); t += 1 / 60 }
-        for _ in 0..<90 { h.nhan(g(-1), huong: 20 + xoay, luc: t); t += 1 / 60 }
+        for _ in 0..<120 { h.nhan(g(-1), huong: 20 + xoay, luc: t); t += 1 / 60 }
         return h
     }
 

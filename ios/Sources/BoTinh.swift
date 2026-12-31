@@ -44,9 +44,10 @@ struct KetQua: Equatable {
 /// Đổi hướng trọng lực thành câu trả lời cho người dùng. Không dính cảm biến nên test được.
 struct BoTinh {
     /// Dưới mức này là phẳng; đã phẳng rồi thì phải quá mức `thoi` mới báo lệch lại, cho khỏi nhấp nháy.
-    static let phang = 0.5, thoi = 0.8
+    /// 0,1° = kê lệch 1,7 mm trên 1 mét, sát mức nhỏ nhất cảm biến iPhone đo tin được.
+    static let phang = 0.1, thoi = 0.15
     /// Phải giữ phẳng chừng này giây mới báo, cầm máy lia qua không tính.
-    static let giu = 0.3
+    static let giu = 0.5
     /// Lệch từ mức này trở lên thì bi chạm mép.
     static let chamMep = 20.0
 
@@ -56,8 +57,8 @@ struct BoTinh {
     private var daCo = false
     private var phangTu: TimeInterval?
 
-    /// Lệch ít vẫn thấy bi dời rõ, lệch nhiều thì bi không văng khỏi khung.
-    static func quangBi(_ doLech: Double) -> Double { min(1, pow(max(0, doLech) / chamMep, 0.6)) }
+    /// Lệch ít vẫn thấy bi dời rõ (0,2° đã ra khỏi vòng giữa), lệch nhiều thì bi không văng khỏi khung.
+    static func quangBi(_ doLech: Double) -> Double { min(1, pow(max(0, doLech) / chamMep, 0.45)) }
 
     /// Đưa góc về khoảng -180…180.
     static func gon(_ do_: Double) -> Double {
@@ -84,7 +85,7 @@ struct BoTinh {
             k.biY = -p * sin(huong)
             // Đang ở ranh giới hai phía thì giữ phía cũ, chữ không nhảy qua nhảy lại.
             let doHuong = huong * 180 / .pi
-            if vuaDoiThe || abs(Self.gon(doHuong - Double(k.phia.rawValue) * 45)) > 30 {
+            if vuaDoiThe || (k.doLech > Self.phang && abs(Self.gon(doHuong - Double(k.phia.rawValue) * 45)) > 30) {
                 k.phia = Phia(rawValue: (Int((doHuong / 45).rounded()) + 8) % 8) ?? .phai
             }
         } else {
@@ -95,7 +96,8 @@ struct BoTinh {
             k.doLech = abs(nghieng)
             k.biX = (nghieng < 0 ? -1 : 1) * Self.quangBi(k.doLech)
             k.biY = 0
-            k.phia = nghieng < 0 ? .trai : .phai
+            // Quanh mức 0 thì giữ bên cũ, tay hơi run cạnh cam không nhảy qua nhảy lại.
+            if vuaDoiThe || k.doLech > Self.phang { k.phia = nghieng < 0 ? .trai : .phai }
         }
 
         if vuaDoiThe { k.phang = false; phangTu = nil }
@@ -108,6 +110,8 @@ struct BoTinh {
         } else {
             phangTu = nil
         }
+        // Báo phẳng thì bi nằm đúng tâm: phần lệch còn lại nhỏ hơn sai số cảm biến.
+        if k.phang { k.biX = 0; k.biY = 0 }
         ketQua = k
     }
 }

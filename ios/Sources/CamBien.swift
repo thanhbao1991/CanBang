@@ -57,8 +57,8 @@ final class CamBien: ObservableObject {
             if h.buoc != truoc { xongBuoc(h) }
             return
         }
-        // Làm mượt khoảng 0,12 giây: bi trôi êm mà không trễ.
-        let a = loc == nil ? 1 : 1 - exp(-max(0, luc - lucTruoc) / 0.12)
+        // Làm mượt 0,12 giây cho bi trôi êm mà không trễ; gần phẳng thì 0,35 giây để lọc rung, đo được tới 0,1°.
+        let a = loc == nil ? 1 : 1 - exp(-max(0, luc - lucTruoc) / (bo.ketQua.doLech < 1 ? 0.35 : 0.12))
         let c = loc ?? g
         let m = TrongLuc(x: c.x + (g.x - c.x) * a, y: c.y + (g.y - c.y) * a, z: c.z + (g.z - c.z) * a)
         loc = m; lucTruoc = luc
