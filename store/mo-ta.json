@@ -4,13 +4,103 @@
     "ten": "Easy Level: Lift This Edge",
     "phu": "See which side to raise",
     "tuKhoa": "bubble,spirit,tilt,angle,shelf,picture,frame,table,straight,incline,carpenter,diy,tool,flat,degree",
-    "moTa": "A bubble and a number don't tell you which side to move. Easy Level does: the edge of your iPhone that needs to go up lights up orange. Raise that side until the whole screen turns green.\n\n• Lay the phone flat for tables, fridges and washing machines.\n• Stand it up on its edge for shelves and picture frames. The app switches by itself.\n• The big number counts down to 0°. Below 1° it counts in tenths.\n• The screen turns green only at 0.1° or less, and the phone vibrates.\n• Calibrate once to cancel the tilt caused by the camera bump. You don't need a perfectly flat table to do it.\n\nFree. No ads, no account, no internet needed. In English and Vietnamese.\n\nAccuracy depends on your iPhone's sensor and on a clean, even case. For building or safety work, use a professional level."
+    "moTa": "A bubble and a number don't tell you which side to move. Easy Level does: the edge of your iPhone that needs to go up lights up orange. Raise that side until the whole screen turns green.\n\n• Lay the phone flat for tables, fridges and washing machines.\n• Stand it up on its edge for shelves and picture frames. The app switches by itself.\n• The big number counts down to 0°. Below 1° it counts in tenths.\n• The screen turns green only at 0.1° or less, and the phone vibrates.\n• Calibrate once to cancel the tilt caused by the camera bump. You don't need a perfectly flat table to do it.\n\nFree. No ads, no account, no internet needed. In 12 languages, which you can change inside the app.\n\nAccuracy depends on your iPhone's sensor and on a clean, even case. For building or safety work, use a professional level.",
+    "moi": "Easy Level now speaks 12 languages. Tap the globe button to change the language inside the app."
   },
   "vi": {
     "appStore": "vi",
     "ten": "Easy Level: Lift This Edge",
     "phu": "Cạnh nào sáng, nâng cạnh đó",
     "tuKhoa": "cân bằng,thước thủy,li vô,nivo,đo góc,độ nghiêng,kệ,tranh,mặt bàn,thẳng,phẳng,treo tranh,kê bàn",
-    "moTa": "Nhìn bọt nước với con số thì khó biết phải nâng bên nào. Easy Level chỉ thẳng: cạnh nào của iPhone cần nâng thì cạnh đó sáng cam. Nâng bên đó lên tới khi cả màn hình xanh là phẳng.\n\n• Đặt máy nằm để cân mặt bàn, tủ lạnh, máy giặt.\n• Dựng máy lên để cân kệ, tranh. App tự nhận ra, không phải chọn.\n• Con số to đếm dần về 0°. Dưới 1° thì đếm từng 0,1°.\n• Chỉ khi lệch không quá 0,1° màn hình mới xanh, kèm rung.\n• Chỉnh chuẩn một lần để bù phần kênh do cụm camera sau lưng. Không cần tìm mặt bàn thật phẳng.\n\nMiễn phí. Không quảng cáo, không tài khoản, không cần mạng. Có tiếng Việt và tiếng Anh.\n\nĐộ chính xác tuỳ cảm biến của iPhone và ốp lưng có phẳng, sạch hay không. Việc xây dựng hoặc cần an toàn thì hãy dùng thước chuyên dụng."
+    "moTa": "Nhìn bọt nước với con số thì khó biết phải nâng bên nào. Easy Level chỉ thẳng: cạnh nào của iPhone cần nâng thì cạnh đó sáng cam. Nâng bên đó lên tới khi cả màn hình xanh là phẳng.\n\n• Đặt máy nằm để cân mặt bàn, tủ lạnh, máy giặt.\n• Dựng máy lên để cân kệ, tranh. App tự nhận ra, không phải chọn.\n• Con số to đếm dần về 0°. Dưới 1° thì đếm từng 0,1°.\n• Chỉ khi lệch không quá 0,1° màn hình mới xanh, kèm rung.\n• Chỉnh chuẩn một lần để bù phần kênh do cụm camera sau lưng. Không cần tìm mặt bàn thật phẳng.\n\nMiễn phí. Không quảng cáo, không tài khoản, không cần mạng. Có 12 ngôn ngữ, đổi được ngay trong app.\n\nĐộ chính xác tuỳ cảm biến của iPhone và ốp lưng có phẳng, sạch hay không. Việc xây dựng hoặc cần an toàn thì hãy dùng thước chuyên dụng.",
+    "moi": "Easy Level có thêm 10 ngôn ngữ. Bấm nút quả địa cầu để đổi ngôn ngữ ngay trong app."
+  },
+  "es": {
+    "appStore": "es-ES",
+    "ten": "Easy Level: Lift This Edge",
+    "phu": "Qué lado hay que levantar",
+    "tuKhoa": "nivel,burbuja,nivelar,inclinación,ángulo,estante,cuadro,mesa,recto,horizontal,carpintero,bricolaje",
+    "moTa": "Una burbuja y un número no dicen qué lado hay que mover. Easy Level sí: el borde del iPhone que hay que subir se ilumina en naranja. Levanta ese lado hasta que toda la pantalla se ponga verde.\n\n• Pon el teléfono plano para mesas, neveras y lavadoras.\n• Ponlo de pie sobre un borde para estantes y cuadros. La app cambia sola.\n• El número grande baja hasta 0°. Por debajo de 1° cuenta en décimas.\n• La pantalla solo se pone verde a 0,1° o menos, y el teléfono vibra.\n• Calibra una vez para compensar la inclinación que causa el módulo de cámaras. No hace falta una mesa perfectamente nivelada.\n\nGratis. Sin anuncios, sin cuenta y sin conexión. En 12 idiomas, que puedes cambiar dentro de la app.\n\nLa precisión depende del sensor del iPhone y de que la funda esté limpia y sea plana. Para obras o trabajos de seguridad, usa un nivel profesional.",
+    "moi": "Easy Level ya está en 12 idiomas. Toca el botón del globo para cambiar el idioma dentro de la app."
+  },
+  "es-MX": {
+    "appStore": "es-MX",
+    "ten": "Easy Level: Lift This Edge",
+    "phu": "Qué lado hay que levantar",
+    "tuKhoa": "nivel,burbuja,nivelar,inclinación,ángulo,estante,cuadro,mesa,recto,horizontal,carpintero,bricolaje",
+    "moTa": "Una burbuja y un número no dicen qué lado hay que mover. Easy Level sí: el borde del iPhone que hay que subir se ilumina en naranja. Levanta ese lado hasta que toda la pantalla se ponga verde.\n\n• Pon el teléfono plano para mesas, refrigeradores y lavadoras.\n• Ponlo de pie sobre un borde para estantes y cuadros. La app cambia sola.\n• El número grande baja hasta 0°. Por debajo de 1° cuenta en décimas.\n• La pantalla solo se pone verde a 0.1° o menos, y el teléfono vibra.\n• Calibra una vez para compensar la inclinación que causa el módulo de cámaras. No hace falta una mesa perfectamente nivelada.\n\nGratis. Sin anuncios, sin cuenta y sin conexión. En 12 idiomas, que puedes cambiar dentro de la app.\n\nLa precisión depende del sensor del iPhone y de que la funda esté limpia y sea plana. Para obras o trabajos de seguridad, usa un nivel profesional.",
+    "moi": "Easy Level ya está en 12 idiomas. Toca el botón del globo para cambiar el idioma dentro de la app."
+  },
+  "pt-BR": {
+    "appStore": "pt-BR",
+    "ten": "Easy Level: Lift This Edge",
+    "phu": "Veja qual lado levantar",
+    "tuKhoa": "nível,bolha,nivelar,inclinação,ângulo,prateleira,quadro,mesa,reto,prumo,marceneiro,reforma,medir",
+    "moTa": "Uma bolha e um número não dizem qual lado mexer. O Easy Level diz: a borda do iPhone que precisa subir acende em laranja. Levante esse lado até a tela inteira ficar verde.\n\n• Deite o celular para mesas, geladeiras e máquinas de lavar.\n• Coloque-o em pé sobre a borda para prateleiras e quadros. O app muda sozinho.\n• O número grande diminui até 0°. Abaixo de 1°, conta em décimos.\n• A tela só fica verde com 0,1° ou menos, e o celular vibra.\n• Calibre uma vez para compensar a inclinação causada pelo módulo da câmera. Não é preciso ter uma mesa perfeitamente nivelada.\n\nGrátis. Sem anúncios, sem conta e sem internet. Em 12 idiomas, que você pode trocar dentro do app.\n\nA precisão depende do sensor do iPhone e de uma capinha limpa e plana. Para obras ou trabalhos de segurança, use um nível profissional.",
+    "moi": "O Easy Level agora fala 12 idiomas. Toque no botão do globo para trocar o idioma dentro do app."
+  },
+  "fr": {
+    "appStore": "fr-FR",
+    "ten": "Easy Level: Lift This Edge",
+    "phu": "Le côté à relever s’allume",
+    "tuKhoa": "niveau,bulle,niveler,inclinaison,angle,étagère,cadre,tableau,table,droit,horizontal,bricolage,outil",
+    "moTa": "Une bulle et un chiffre ne disent pas quel côté bouger. Easy Level, si : le bord de l’iPhone à relever s’allume en orange. Relevez ce côté jusqu’à ce que tout l’écran devienne vert.\n\n• Posez le téléphone à plat pour les tables, réfrigérateurs et lave-linge.\n• Mettez-le debout sur un bord pour les étagères et les cadres. L’app change de mode toute seule.\n• Le grand chiffre descend jusqu’à 0°. En dessous de 1°, il compte en dixièmes.\n• L’écran ne devient vert qu’à 0,1° ou moins, et le téléphone vibre.\n• Calibrez une fois pour compenser l’inclinaison due au bloc caméra. Pas besoin d’une table parfaitement de niveau.\n\nGratuit. Sans publicité, sans compte, sans connexion. En 12 langues, à choisir dans l’app.\n\nLa précision dépend du capteur de l’iPhone et d’une coque propre et plane. Pour le bâtiment ou la sécurité, utilisez un niveau professionnel.",
+    "moi": "Easy Level parle maintenant 12 langues. Touchez le bouton globe pour changer de langue dans l’app."
+  },
+  "de": {
+    "appStore": "de-DE",
+    "ten": "Easy Level: Lift This Edge",
+    "phu": "Zeigt, welche Seite hoch muss",
+    "tuKhoa": "Wasserwaage,Libelle,Neigung,Winkel,Regal,Bild,Tisch,gerade,ausrichten,waagerecht,Heimwerker",
+    "moTa": "Eine Libelle und eine Zahl sagen nicht, welche Seite man bewegen muss. Easy Level schon: Die Kante des iPhone, die höher muss, leuchtet orange. Hebe diese Seite an, bis der ganze Bildschirm grün wird.\n\n• Für Tische, Kühlschränke und Waschmaschinen das iPhone flach hinlegen.\n• Für Regale und Bilder auf die Kante stellen. Die App schaltet von selbst um.\n• Die große Zahl zählt bis 0° herunter, unter 1° in Zehntelschritten.\n• Grün wird es erst bei 0,1° oder weniger, dazu vibriert das iPhone.\n• Einmal kalibrieren, um die Neigung durch die Kamera auszugleichen. Dafür ist kein perfekt ebener Tisch nötig.\n\nKostenlos. Keine Werbung, kein Konto, kein Internet nötig. In 12 Sprachen, direkt in der App wählbar.\n\nDie Genauigkeit hängt vom Sensor des iPhone und einer sauberen, ebenen Hülle ab. Für Bau- oder Sicherheitsarbeiten bitte eine Profi-Wasserwaage verwenden.",
+    "moi": "Easy Level spricht jetzt 12 Sprachen. Tippe auf die Weltkugel, um die Sprache in der App zu ändern."
+  },
+  "it": {
+    "appStore": "it",
+    "ten": "Easy Level: Lift This Edge",
+    "phu": "Ecco quale lato sollevare",
+    "tuKhoa": "livella,bolla,livellare,inclinazione,angolo,mensola,quadro,tavolo,dritto,piano,fai da te,falegname",
+    "moTa": "Una bolla e un numero non dicono quale lato muovere. Easy Level sì: il bordo dell’iPhone da alzare si illumina di arancione. Solleva quel lato finché tutto lo schermo diventa verde.\n\n• Appoggia il telefono in piano per tavoli, frigoriferi e lavatrici.\n• Mettilo in piedi su un bordo per mensole e quadri. L’app cambia da sola.\n• Il numero grande scende fino a 0°. Sotto 1° conta in decimi.\n• Lo schermo diventa verde solo a 0,1° o meno, e il telefono vibra.\n• Calibra una volta per compensare l’inclinazione dovuta al blocco fotocamere. Non serve un tavolo perfettamente in piano.\n\nGratis. Senza pubblicità, senza account, senza internet. In 12 lingue, che puoi cambiare nell’app.\n\nLa precisione dipende dal sensore dell’iPhone e da una custodia pulita e piana. Per lavori edili o di sicurezza usa una livella professionale.",
+    "moi": "Easy Level ora parla 12 lingue. Tocca il pulsante con il globo per cambiare lingua nell’app."
+  },
+  "ru": {
+    "appStore": "ru",
+    "ten": "Easy Level: Lift This Edge",
+    "phu": "Видно, какой край поднять",
+    "tuKhoa": "уровень,пузырьковый,строительный,ватерпас,наклон,угол,полка,картина,стол,ровно,горизонт,ремонт",
+    "moTa": "Пузырёк и цифра не говорят, какую сторону двигать. Easy Level показывает это сразу: край iPhone, который нужно поднять, загорается оранжевым. Поднимайте эту сторону, пока весь экран не станет зелёным.\n\n• Для стола, холодильника и стиральной машины положите телефон плашмя.\n• Для полок и картин поставьте его на ребро. Приложение переключится само.\n• Крупная цифра уменьшается до 0°. Меньше 1° счёт идёт по десятым.\n• Экран становится зелёным только при 0,1° и меньше, а телефон вибрирует.\n• Откалибруйте один раз, чтобы убрать наклон из-за блока камер. Идеально ровный стол для этого не нужен.\n\nБесплатно. Без рекламы, без аккаунта, без интернета. 12 языков, язык можно сменить в приложении.\n\nТочность зависит от датчика iPhone и от чистого ровного чехла. Для строительства и работ, связанных с безопасностью, используйте профессиональный уровень.",
+    "moi": "Easy Level теперь на 12 языках. Нажмите на глобус, чтобы сменить язык в приложении."
+  },
+  "ja": {
+    "appStore": "ja",
+    "ten": "Easy Level: Lift This Edge",
+    "phu": "上げる辺が光る水平器",
+    "tuKhoa": "水平器,水準器,傾き,角度,棚,額縁,テーブル,まっすぐ,水平,DIY,工具,家具,洗濯機,冷蔵庫",
+    "moTa": "気泡と数字だけでは、どちらを上げればいいのか分かりにくいものです。Easy Levelなら、上げるべきiPhoneの辺がオレンジ色に光ります。画面全体が緑になるまで、その側を上げてください。\n\n• テーブル、冷蔵庫、洗濯機は、iPhoneを寝かせて測ります。\n• 棚や額縁は、iPhoneを立てて測ります。切り替えは自動です。\n• 大きな数字が0°に近づいていきます。1°未満は0.1°刻みです。\n• 緑になるのは0.1°以下のときだけ。振動でもお知らせします。\n• カメラの出っ張りによる傾きは、一度補正すれば取り除けます。完全に水平な台は必要ありません。\n\n無料。広告なし、アカウント不要、通信不要。12言語に対応し、アプリ内で切り替えられます。\n\n精度はiPhoneのセンサーと、ケースが平らで汚れていないかによって変わります。建築や安全に関わる作業には、専用の水平器をお使いください。",
+    "moi": "Easy Levelが12言語に対応しました。地球のボタンを押すと、アプリ内で言語を切り替えられます。"
+  },
+  "ko": {
+    "appStore": "ko",
+    "ten": "Easy Level: Lift This Edge",
+    "phu": "올려야 할 쪽이 빛나는 수평계",
+    "tuKhoa": "수평계,수평,기울기,각도,선반,액자,테이블,물방울,수평자,인테리어,공구,냉장고,세탁기,DIY",
+    "moTa": "물방울과 숫자만으로는 어느 쪽을 올려야 할지 알기 어렵습니다. Easy Level은 바로 보여 줍니다. 올려야 할 iPhone의 가장자리가 주황색으로 빛납니다. 화면 전체가 초록색이 될 때까지 그쪽을 올리세요.\n\n• 테이블, 냉장고, 세탁기는 휴대폰을 눕혀서 잽니다.\n• 선반과 액자는 휴대폰을 세워서 잽니다. 전환은 자동입니다.\n• 큰 숫자가 0°까지 줄어듭니다. 1° 미만은 0.1° 단위로 표시됩니다.\n• 0.1° 이하일 때만 초록색이 되고 진동으로 알려 줍니다.\n• 카메라가 튀어나와 생기는 기울기는 한 번만 보정하면 됩니다. 완벽하게 평평한 테이블이 없어도 됩니다.\n\n무료. 광고 없음, 계정 없음, 인터넷 불필요. 12개 언어를 지원하며 앱에서 바꿀 수 있습니다.\n\n정확도는 iPhone 센서와 케이스가 평평하고 깨끗한지에 따라 달라집니다. 건축이나 안전과 관련된 작업에는 전문 수평계를 사용하세요.",
+    "moi": "Easy Level이 12개 언어를 지원합니다. 지구본 버튼을 누르면 앱에서 언어를 바꿀 수 있습니다."
+  },
+  "zh-Hant": {
+    "appStore": "zh-Hant",
+    "ten": "Easy Level: Lift This Edge",
+    "phu": "哪一邊該抬高，一看就懂",
+    "tuKhoa": "水平儀,水平尺,水平,傾斜,角度,層架,相框,掛畫,桌子,裝潢,工具,冰箱,洗衣機,木工",
+    "moTa": "只看氣泡和數字，很難知道該抬高哪一邊。Easy Level 直接告訴你：iPhone 需要抬高的那一邊會亮起橘色。把那一邊抬高，直到整個螢幕變成綠色。\n\n• 量桌子、冰箱、洗衣機時，把手機平放。\n• 量層架、相框時，把手機立起來，App 會自動切換。\n• 大大的數字會一路降到 0°，低於 1° 時以 0.1° 為單位。\n• 只有在 0.1° 以內，螢幕才會變綠，手機也會震動。\n• 校準一次，就能扣掉相機凸起造成的傾斜，不需要找完全水平的桌面。\n\n免費。沒有廣告，不需要帳號，也不需要網路。支援 12 種語言，可在 App 內切換。\n\n準確度取決於 iPhone 的感測器，以及保護殼是否平整乾淨。建築或安全相關的工作，請使用專業水平儀。",
+    "moi": "Easy Level 現在支援 12 種語言。點一下地球按鈕，就能在 App 內切換語言。"
+  },
+  "id": {
+    "appStore": "id",
+    "ten": "Easy Level: Lift This Edge",
+    "phu": "Lihat sisi mana yang diangkat",
+    "tuKhoa": "waterpas,datar,rata,kemiringan,sudut,rak,bingkai,meja,lurus,tukang,kayu,alat,ukur,kulkas",
+    "moTa": "Gelembung dan angka tidak memberi tahu sisi mana yang harus digeser. Easy Level memberi tahu: sisi iPhone yang perlu dinaikkan menyala oranye. Angkat sisi itu sampai seluruh layar menjadi hijau.\n\n• Baringkan ponsel untuk meja, kulkas, dan mesin cuci.\n• Dirikan ponsel untuk rak dan bingkai foto. Aplikasi beralih sendiri.\n• Angka besar turun sampai 0°. Di bawah 1°, hitungannya per 0,1°.\n• Layar baru hijau saat selisihnya 0,1° atau kurang, dan ponsel bergetar.\n• Kalibrasi sekali untuk menghilangkan kemiringan akibat tonjolan kamera. Tidak perlu meja yang benar-benar rata.\n\nGratis. Tanpa iklan, tanpa akun, tanpa internet. Tersedia dalam 12 bahasa yang bisa diganti di dalam aplikasi.\n\nKetepatan bergantung pada sensor iPhone dan casing yang bersih serta rata. Untuk pekerjaan bangunan atau keselamatan, gunakan waterpas profesional.",
+    "moi": "Easy Level kini hadir dalam 12 bahasa. Ketuk tombol bola dunia untuk mengganti bahasa di dalam aplikasi."
   }
 }

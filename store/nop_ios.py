@@ -1,6 +1,6 @@
 """Hồ sơ App Store của Easy Level qua App Store Connect API (hồ sơ app + "App Privacy" làm trên web).
 
-  python nop_ios.py hoso                 # chữ Việt + Anh, mục Tiện ích, miễn phí, mọi nước trừ Trung Quốc
+  python nop_ios.py hoso                 # chữ 12 tiếng, mục Tiện ích, miễn phí, mọi nước trừ Trung Quốc
   python nop_ios.py anh <thư mục>        # <thư mục>/iphone/<tiếng>-<1..8>.png → ảnh giới thiệu
   python nop_ios.py nop <số build>       # gắn build + nộp duyệt, duyệt xong tự phát hành
 Chạy lại được: thứ có rồi thì cập nhật, không tạo trùng. Khoá API nằm ngoài repo (D:/Code/scripts/asc_api.py).
@@ -14,7 +14,7 @@ from asc_api import token  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8"); sys.stderr.reconfigure(encoding="utf-8")
 GOC = "https://api.appstoreconnect.apple.com"
-BUNDLE, PHIEN_BAN = "com.denncoffee.canbang", "1.0.0"
+BUNDLE, PHIEN_BAN = "com.denncoffee.canbang", "1.1.0"
 DAT_HANG = "6818861243"
 WEB = "https://api.denncoffee.com/{}/easy-level.html"
 CHU = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "mo-ta.json"), encoding="utf-8"))
@@ -79,7 +79,7 @@ def ho_so():
     khong = {k: ("NONE" if isinstance(x, str) else False) for k, x in cu.items() if x is not None and "Override" not in k}
     sua("ageRatingDeclarations", khai["id"], **{**khong, "sharedLocation": False, "datingAndRelationships": False, "kidsAgeBand": None})
     cap_nhat_chu("appInfoLocalizations", info, "appInfos", lambda x: dict(name=x["ten"], subtitle=x["phu"], privacyPolicyUrl=WEB.format("privacy")))
-    cap_nhat_chu("appStoreVersionLocalizations", v, "appStoreVersions", lambda x: dict(description=x["moTa"], keywords=x["tuKhoa"], supportUrl=WEB.format("support")))
+    cap_nhat_chu("appStoreVersionLocalizations", v, "appStoreVersions", lambda x: dict(description=x["moTa"], keywords=x["tuKhoa"], supportUrl=WEB.format("support"), whatsNew=x["moi"]))   # app chưa phát hành lần nào thì Apple không nhận whatsNew
     sua("apps", a, primaryLocale="en-US")   # nước không nói tiếng Việt thì thấy trang tiếng Anh
     sua("appStoreVersions", v, versionString=PHIEN_BAN, copyright="2026 Đenn Coffee", releaseType="AFTER_APPROVAL")
 
@@ -94,7 +94,7 @@ def ho_so():
         "2. Put a coin under one end of the phone: the opposite edge lights up orange with 'Lift this edge' and the big number shows the angle.\n"
         "3. Level it again: at 0.1 degrees or less the whole screen turns green, shows 0 degrees and the phone vibrates.\n"
         "4. Stand the iPhone up on its edge, in portrait or landscape: the app switches to shelf and picture mode by itself.\n\n"
-        "The app is in English and Vietnamese and follows the iPhone language."))
+        "The app has 12 languages. It follows the iPhone language, or tap the globe button to choose one."))
     cu = goi("GET", f"/v1/appStoreVersions/{v}/appStoreReviewDetail", bo_qua=(404,))
     if cu and cu.get("data"): sua("appStoreReviewDetails", cu["data"]["id"], **ghi)
     else: tao("appStoreReviewDetails", ghi, {"appStoreVersion": ("appStoreVersions", v)})
@@ -122,7 +122,7 @@ def anh(thu_muc):
     loc = {l["attributes"]["locale"]: l["id"] for l in goi("GET", f"/v1/appStoreVersions/{v}/appStoreVersionLocalizations", limit=50)["data"]}
 
     def mot(lo, may):
-        tep = sorted(glob.glob(f"{thu_muc}/{may}/{CHU[lo]['ma']}-[1-8].*"))   # .jpg nhẹ hơn .png nhiều lần; không được có kênh trong suốt
+        tep = sorted(glob.glob(f"{thu_muc}/{may}/{CHU[lo]['ma'].replace('es-MX', 'es')}-[1-8].*"))   # .jpg nhẹ hơn .png nhiều lần; không được có kênh trong suốt
         if not tep: return f"{lo} {may}: KHÔNG CÓ ẢNH"
         bo = {b["attributes"]["screenshotDisplayType"]: b["id"] for b in goi("GET", f"/v1/appStoreVersionLocalizations/{loc[lo]}/appScreenshotSets")["data"]}
         if KHUNG[may] in bo:   # đã lên đủ đúng các file này thì bỏ qua → đứt giữa chừng cứ chạy lại
